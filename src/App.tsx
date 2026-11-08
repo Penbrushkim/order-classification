@@ -562,7 +562,7 @@ export default function App() {
             </div>
             <div className="flex items-center gap-3">
               <span className={`text-[10px] font-bold px-3 py-1.5 rounded-full border uppercase tracking-widest transition-colors duration-300 ${isDark ? 'bg-brand-accent/20 text-brand-accent border-brand-accent/30' : 'bg-brand-accent/10 text-brand-primary border-brand-accent/20'}`}>
-                V4.0.0
+                V4.0.1
               </span>
               <button
                 onClick={toggleTheme}
@@ -1732,7 +1732,7 @@ export default function App() {
                             const smsFinalTotalStr = Math.round(finalTotal) < 0
                               ? `${formatFullPriceWithWon(Math.abs(finalTotal))} 남음 (보관)`
                               : (downPaymentNum > 0 && finalTotal > 0 ? `잔금 ${formatFullPriceWithWon(finalTotal)}` : formatFullPriceWithWon(finalTotal));
-                            const smsFullFormula = smsParts.join('-') + `=${smsFinalTotalStr}`;
+                            const smsFullFormula = smsParts.join('-') + `\n=${smsFinalTotalStr}`;
 
                             const smsContent = `♧칠보당♧\n주문하신 제품이 도착했습니다\n\n` + 
                               (hasHwansan
@@ -1761,7 +1761,7 @@ export default function App() {
                                       ? `K18장식 ${it.claspContractWeightNum}-${it.claspReleaseWeightNum}=${parseFloat(Math.abs(claspDiff).toFixed(3))}돈${claspDiffLabel}\n`
                                       : '';
                                     const priceDetailsLine = it.adjustment !== 0
-                                      ? `${formatFullPriceNoWon(it.productPriceNum)}${it.isAddition ? '+' : '-'}${formatFullPriceNoWon(Math.abs(it.adjustment))}=${formatFullPriceWithWonAndStorage(it.finalPrice, it.itemDownPaymentNum)}`
+                                      ? `${formatFullPriceNoWon(it.productPriceNum)}${it.isAddition ? '+' : '-'}${formatFullPriceNoWon(Math.abs(it.adjustment))}\n=${formatFullPriceWithWonAndStorage(it.finalPrice, it.itemDownPaymentNum)}`
                                       : `▷ ${formatFullPriceWithWonAndStorage(it.finalPrice, it.itemDownPaymentNum)}`;
                                     return `${titleLine}${subtractionLine}${claspLine}${priceDetailsLine}`;
                                   }).join('\n\n') + (items.length === 1 && downPaymentNum === 0 && discountNum === 0 ? '' : `\n\n${smsFullFormula}`)
@@ -2367,16 +2367,16 @@ export default function App() {
                               
                               let priceDetailsLine = '';
                               if (it.adjustment !== 0) {
-                                priceDetailsLine = `${formatFullPriceNoWon(it.productPriceNum)}${it.isAddition ? '+' : '-'}${formatFullPriceNoWon(Math.abs(it.adjustment))}=${formatFullPriceNoWon(it.adjustedProductPrice)}${downStr}${discStr}=${formatFullPriceWithWonAndStorage(it.finalPrice, it.itemDownPaymentNum)}`;
+                                priceDetailsLine = `${formatFullPriceNoWon(it.productPriceNum)}${it.isAddition ? '+' : '-'}${formatFullPriceNoWon(Math.abs(it.adjustment))}=${formatFullPriceNoWon(it.adjustedProductPrice)}${downStr}${discStr}\n=${formatFullPriceWithWonAndStorage(it.finalPrice, it.itemDownPaymentNum)}`;
                               } else {
                                 if (it.itemDownPaymentNum > 0 || it.itemDiscountNum > 0) {
-                                  priceDetailsLine = `${formatFullPriceNoWon(it.productPriceNum)}${downStr}${discStr}=${formatFullPriceWithWonAndStorage(it.finalPrice, it.itemDownPaymentNum)}`;
+                                  priceDetailsLine = `${formatFullPriceNoWon(it.productPriceNum)}${downStr}${discStr}\n=${formatFullPriceWithWonAndStorage(it.finalPrice, it.itemDownPaymentNum)}`;
                                 } else {
                                   priceDetailsLine = `▷ ${formatFullPriceWithWonAndStorage(it.finalPrice, it.itemDownPaymentNum)}`;
                                 }
                               }
                               return `${titleLine}${subtractionLine}${claspLine}${priceDetailsLine}`;
-                            }).join('\n\n') + (items.length > 1 ? `\n\n(${items.map(it => formatFullPriceNoWon(it.finalPrice)).join('+')})=${Math.round(grandTotal) < 0 ? `${formatFullPriceWithWon(Math.abs(grandTotal))} 남음 (보관)` : (totalDownPayments > 0 && grandTotal > 0 ? `잔금 ${formatFullPriceWithWon(grandTotal)}` : formatFullPriceWithWon(grandTotal))}` : '') +
+                            }).join('\n\n') + (items.length > 1 ? `\n\n(${items.map(it => formatFullPriceNoWon(it.finalPrice)).join('+')})\n=${Math.round(grandTotal) < 0 ? `${formatFullPriceWithWon(Math.abs(grandTotal))} 남음 (보관)` : (totalDownPayments > 0 && grandTotal > 0 ? `잔금 ${formatFullPriceWithWon(grandTotal)}` : formatFullPriceWithWon(grandTotal))}` : '') +
                              `\n\n======\n영업시간 10:00~19:30\n단, 월요일은 19시 마감합니다.\n매주 일요일은 쉽니다\nTel.061-662-9817\nHP.010-8270-9817`;
 
                           return (
@@ -3280,7 +3280,7 @@ export default function App() {
 
                             if (isAtChul || adjustment === 0) {
                               if (downNum > 0 || discNum > 0) {
-                                return `▷ ${label}: ${formatFullPriceNoWon(priceNum)}${downWithTag}${discWithTag}=${finalStr}`;
+                                return `▷ ${label}: ${formatFullPriceNoWon(priceNum)}${downWithTag}${discWithTag}\n=${finalStr}`;
                               }
                               return `▷ ${label}: ${formatFullPriceWithWon(finalPrice)}`;
                             }
@@ -3290,9 +3290,9 @@ export default function App() {
                             const adjStr = `${adjSign}${formatFullPriceNoWon(Math.abs(adjustment))}`;
 
                             if (downNum > 0 || discNum > 0) {
-                              return `▷ ${label}: ${formatFullPriceNoWon(priceNum)}${adjStr}${downNoTag}${discNoTag}=${formatFullPriceNoWon(adjustedPrice)}${downWithTag}${discWithTag}=${finalStr}`;
+                              return `▷ ${label}: ${formatFullPriceNoWon(priceNum)}${adjStr}${downNoTag}${discNoTag}=${formatFullPriceNoWon(adjustedPrice)}${downWithTag}${discWithTag}\n=${finalStr}`;
                             }
-                            return `▷ ${label}: ${formatFullPriceNoWon(priceNum)}${adjStr}=${formatFullPriceWithWon(adjustedPrice)}`;
+                            return `▷ ${label}: ${formatFullPriceNoWon(priceNum)}${adjStr}\n=${formatFullPriceWithWon(adjustedPrice)}`;
                           };
 
                           const smsContent = `♧칠보당♧\n주문하신 제품이 도착했습니다\n\n` + 
@@ -3338,11 +3338,11 @@ export default function App() {
                                 const cashAdjList = items.map(it => formatFullPriceNoWon(it.adjustedProductPriceCash)).join('+');
                                 const dpStr = globalDP > 0 ? `-${formatFullPriceNoWon(globalDP)}(선금)` : '';
                                 const discStr = globalDisc > 0 ? `-${formatFullPriceNoWon(globalDisc)}(할인)` : '';
-                                return `\n\n[정상가] (${normalAdjList})${dpStr}${discStr}=${formattedTotalNormal}\n[현금가] (${cashAdjList})${dpStr}${discStr}=${formattedTotalCash}`;
+                                return `\n\n[정상가] (${normalAdjList})${dpStr}${discStr}\n=${formattedTotalNormal}\n[현금가] (${cashAdjList})${dpStr}${discStr}\n=${formattedTotalCash}`;
                               } else {
                                 const normalList = items.map(it => formatFullPriceNoWon(it.finalPriceNormal)).join('+');
                                 const cashList = items.map(it => formatFullPriceNoWon(it.finalPriceCash)).join('+');
-                                return `\n\n[정상가] (${normalList})=${formattedTotalNormal}\n[현금가] (${cashList})=${formattedTotalCash}`;
+                                return `\n\n[정상가] (${normalList})\n=${formattedTotalNormal}\n[현금가] (${cashList})\n=${formattedTotalCash}`;
                               }
                             })() : '') +
                             `\n\n======\n영업시간 10:00~19:30\n단, 월요일은 19시 마감합니다.\n매주 일요일은 쉽니다\nTel.061-662-9817\nHP.010-8270-9817`;
