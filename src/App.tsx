@@ -443,6 +443,10 @@ export default function App() {
             resultsByPurity[purityKey].releaseDons.push(weightInDon);
           }
         }
+        // K24는 @출고 표기가 없으면 주문텍스트의 중량을 출고중량으로 본다
+        if (!foundRelease && purityKey === 'K24') {
+          lineContractDons.forEach(d => resultsByPurity[purityKey].releaseDons.push(d));
+        }
       }
 
       // 장식별도 특수 계산: K24이면서 장식별도가 포함된 경우
@@ -562,7 +566,7 @@ export default function App() {
             </div>
             <div className="flex items-center gap-3">
               <span className={`text-[10px] font-bold px-3 py-1.5 rounded-full border uppercase tracking-widest transition-colors duration-300 ${isDark ? 'bg-brand-accent/20 text-brand-accent border-brand-accent/30' : 'bg-brand-accent/10 text-brand-primary border-brand-accent/20'}`}>
-                V4.0.1
+                V4.0.2
               </span>
               <button
                 onClick={toggleTheme}
@@ -1397,6 +1401,8 @@ export default function App() {
                             const itemKey = `line-${idx}`;
                             const currentItem = calcBData[itemKey] || { productPrice: '' };
                             
+                            // K24는 @출고 표기가 없으면 주문텍스트의 중량을 출고중량으로 본다
+                            if (purityKey === 'K24' && !releaseWeightNum) releaseWeightNum = contractWeightNum;
                             const diffDon = Number((contractWeightNum - releaseWeightNum).toFixed(3));
                             const marketPriceCash = parseFloat(marketPrices[purityKey]?.cash?.replace(/,/g, '') || '0');
                             const mainAdjustment = Math.round(diffDon * marketPriceCash);
@@ -1619,6 +1625,8 @@ export default function App() {
                               
                               const itemKey = `line-${idx}`;
                               const currentItem = calcBData[itemKey] || { productPrice: '' };
+                              // K24는 @출고 표기가 없으면 주문텍스트의 중량을 출고중량으로 본다
+                              if (purityKey === 'K24' && !releaseWeightNum) releaseWeightNum = contractWeightNum;
                               const diffDon = Number((contractWeightNum - releaseWeightNum).toFixed(3));
                               const marketPriceCash = parseFloat(marketPrices[purityKey]?.cash?.replace(/,/g, '') || '0');
                               const mainAdjustment = Math.round(diffDon * marketPriceCash);
@@ -1683,10 +1691,13 @@ export default function App() {
 
                             const fullFormula = `${formulaParts.join(' - ')} = ${formattedTotal}`;
 
-                            const copyPreviewText = items.filter(it => it.line.includes('@출') || it.hasClasp).map(it => {
+                            const copyPreviewText = items.filter(it => it.line.includes('@출') || it.hasClasp || it.purityKey === 'K24').map(it => {
                                   if (it.isAtChul) {
                                     // @출 있는 경우 중량만 표기, 0을 빼고 금액만 남김
                                     return `${it.idx + 1}- ${it.itemName} ${it.contractWeightNum}돈 ▷ M${formatNumber(it.finalPrice)}`;
+                                  }
+                                  if (it.purityKey === 'K24' && it.diffDon === 0 && !it.hasClasp && !it.isHwansan) {
+                                    return `${it.idx + 1}- K24 ${it.contractWeightNum || it.releaseWeightNum}돈 ${it.itemName} ▷ M${formatNumber(it.finalPrice)}`;
                                   }
                                   if (it.isHwansan) {
                                     // K18 장식환산: 중량 차감 없이 제품가 그대로
@@ -1725,7 +1736,7 @@ export default function App() {
                             const smsFullFormula = smsParts.join('-') + `\n=${smsFinalTotalStr}`;
 
                             const smsContent = `♧칠보당♧\n주문하신 제품이 도착했습니다\n\n` + 
-                              (items.filter(it => it.line.includes('@출') || it.hasClasp).map(it => {
+                              (items.filter(it => it.line.includes('@출') || it.hasClasp || it.purityKey === 'K24').map(it => {
                                     if (it.isHwansan) {
                                       return `${it.idx + 1}- 출고 K24 ${it.releaseWeightNum || it.contractWeightNum}돈 ${it.itemName} [K18 장식환산]\n▷ ${formatFullPriceWithWonAndStorage(it.finalPrice, it.itemDownPaymentNum)}`;
                                     }
@@ -1973,6 +1984,8 @@ export default function App() {
                             const itemKey = `line-${idx}`;
                             const currentItem = calcCData[itemKey] || { productPrice: '', downPayment: '', discount: '' };
                             
+                            // K24는 @출고 표기가 없으면 주문텍스트의 중량을 출고중량으로 본다
+                            if (purityKey === 'K24' && !releaseWeightNum) releaseWeightNum = contractWeightNum;
                             const diffDon = Number((contractWeightNum - releaseWeightNum).toFixed(3));
                             const marketPriceCash = parseFloat(marketPrices[purityKey]?.cash?.replace(/,/g, '') || '0');
 
@@ -2252,6 +2265,8 @@ export default function App() {
 
                             const itemKey = `line-${idx}`;
                             const currentItem = calcCData[itemKey] || { productPrice: '', downPayment: '', discount: '' };
+                            // K24는 @출고 표기가 없으면 주문텍스트의 중량을 출고중량으로 본다
+                            if (purityKey === 'K24' && !releaseWeightNum) releaseWeightNum = contractWeightNum;
                             const diffDon = Number((contractWeightNum - releaseWeightNum).toFixed(3));
                             const marketPriceCash = parseFloat(marketPrices[purityKey]?.cash?.replace(/,/g, '') || '0');
 
@@ -2308,9 +2323,12 @@ export default function App() {
 
                           const fullFormula = formatFormulaStr(items.map(it => it.finalPrice), grandTotal);
 
-                          const copyPreviewText = items.filter(it => it.line.includes('@출') || it.hasClasp).map(it => {
+                          const copyPreviewText = items.filter(it => it.line.includes('@출') || it.hasClasp || it.purityKey === 'K24').map(it => {
                             if (it.isAtChul) {
                               return `${it.idx + 1}- ${it.itemName} ${it.contractWeightNum}돈 ▷ M${formatNumber(it.finalPriceNormal)}`;
+                            }
+                            if (it.purityKey === 'K24' && it.diffDon === 0 && !it.hasClasp && it.itemDownPaymentNum === 0 && it.itemDiscountNum === 0) {
+                              return `${it.idx + 1}- K24 ${it.contractWeightNum || it.releaseWeightNum}돈 ${it.itemName} ▷ M${formatNumber(it.finalPrice)}`;
                             }
 
                             const weightDiffLabel = it.diffDon < 0 ? ' 추가' : (it.diffDon > 0 ? ' 차감' : '');
@@ -2330,7 +2348,7 @@ export default function App() {
                           const formatFullPriceWithWonAndStorage = (p: number, itemDP: number = 0) => { const r = Math.round(p); if (r < 0) return formatNumber(Math.abs(r)) + ",000원 남음 (보관)"; if (itemDP > 0 && r > 0) return "잔금 " + formatNumber(r) + ",000원"; return formatNumber(r) + ",000원"; };
 
                           const smsContent = `♧칠보당♧\n주문하신 제품이 도착했습니다\n\n` + 
-                            items.filter(it => it.line.includes('@출') || it.hasClasp).map(it => {
+                            items.filter(it => it.line.includes('@출') || it.hasClasp || it.purityKey === 'K24').map(it => {
                               if (it.isAtChul) {
                                 const gramWeight = (Math.round(it.contractWeightNum * 3.75 * 100) / 100).toFixed(2).replace(/\.00$/, '');
                                 const titleLine = `${it.idx + 1}- @출 ${it.purityKey} ${it.contractWeightNum}돈(${gramWeight}g) ${it.itemName}\n`;
@@ -2659,6 +2677,8 @@ export default function App() {
                             const itemKey = `line-${idx}`;
                             const currentItem = calcDData[itemKey] || { releaseWeight: '', productPrice: '', downPayment: '', discount: '' };
                             
+                            // K24는 @출고 표기가 없으면 주문텍스트의 중량을 출고중량으로 본다
+                            if (purityKey === 'K24' && !releaseWeightNum) releaseWeightNum = contractWeightNum;
                             const diffDon = Number((contractWeightNum - releaseWeightNum).toFixed(3));
                             const marketPriceNormal = parseFloat(marketPrices[purityKey]?.normal?.replace(/,/g, '') || '0');
                             const marketPriceCash = parseFloat(marketPrices[purityKey]?.cash?.replace(/,/g, '') || '0');
@@ -3088,6 +3108,8 @@ export default function App() {
 
                             const itemKey = `line-${idx}`;
                             const currentItem = calcDData[itemKey] || { releaseWeight: '', productPrice: '', downPayment: '', discount: '' };
+                            // K24는 @출고 표기가 없으면 주문텍스트의 중량을 출고중량으로 본다
+                            if (purityKey === 'K24' && !releaseWeightNum) releaseWeightNum = contractWeightNum;
                             const diffDon = Number((contractWeightNum - releaseWeightNum).toFixed(3));
                             const marketPriceNormal = parseFloat(marketPrices[purityKey]?.normal?.replace(/,/g, '') || '0');
                             const marketPriceCash = parseFloat(marketPrices[purityKey]?.cash?.replace(/,/g, '') || '0');
