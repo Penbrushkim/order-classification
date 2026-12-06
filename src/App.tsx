@@ -99,6 +99,36 @@ function getCharColors(rootNode: HTMLElement) {
   return { text, colors };
 }
 
+// 에버노트 101_Memo 노트북의 "문자발송" 노트
+const SMS_NOTE_LINK = 'evernote://view-note/f2a77f80-feb7-4b8d-50b4-0f2c4017f21a';
+
+// 문자발송내용을 복사한 뒤 에버노트의 문자발송 노트를 연다. 노트 맨 위에서 붙여넣기만 하면 된다.
+function EvernoteAddButton({ text }: { text: string }) {
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          setDone(true);
+          setTimeout(() => setDone(false), 4000);
+          window.location.href = SMS_NOTE_LINK;
+        } catch (e) { console.error('Copy failed:', e); }
+      }}
+      title="문자발송내용을 복사하고 에버노트 문자발송 노트를 엽니다"
+      className="px-4 py-2 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold transition-all border border-emerald-600"
+    >
+      {done ? (
+        <span className="flex items-center gap-1">
+          <Check className="w-3 h-3" /> 복사됨 · 노트 맨 위에 붙여넣기
+        </span>
+      ) : (
+        <>에버노트에 추가</>
+      )}
+    </button>
+  );
+}
+
 export default function App() {
   const [isDark, setIsDark] = useState(false);
   const [theme, setTheme] = useState<'classic' | 'modern'>(() => {
@@ -1860,24 +1890,27 @@ export default function App() {
                                       <MessageSquare className="w-5 h-5 text-brand-accent" />
                                       <h3 className="text-lg font-black text-white">문자발송내용</h3>
                                     </div>
-                                    <button
-                                      onClick={async () => {
-                                        try {
-                                          await navigator.clipboard.writeText(smsContent);
-                                          setCopiedSMS(true);
-                                          setTimeout(() => setCopiedSMS(false), 2000);
-                                        } catch (e) { console.error('Copy failed:', e); }
-                                      }}
-                                      className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-xs font-bold transition-all border border-zinc-700 min-w-[80px]"
-                                    >
-                                      {copiedSMS ? (
-                                        <span className="text-brand-accent flex items-center gap-1">
-                                          <Check className="w-3 h-3" /> 복사됨!
-                                        </span>
-                                      ) : (
-                                        <>내용 복사</>
-                                      )}
-                                    </button>
+                                    <div className="flex items-center gap-2">
+                                      <EvernoteAddButton text={smsContent} />
+                                      <button
+                                        onClick={async () => {
+                                          try {
+                                            await navigator.clipboard.writeText(smsContent);
+                                            setCopiedSMS(true);
+                                            setTimeout(() => setCopiedSMS(false), 2000);
+                                          } catch (e) { console.error('Copy failed:', e); }
+                                        }}
+                                        className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-xs font-bold transition-all border border-zinc-700 min-w-[80px]"
+                                      >
+                                        {copiedSMS ? (
+                                          <span className="text-brand-accent flex items-center gap-1">
+                                            <Check className="w-3 h-3" /> 복사됨!
+                                          </span>
+                                        ) : (
+                                          <>내용 복사</>
+                                        )}
+                                      </button>
+                                    </div>
                                   </div>
                                   <div className="bg-zinc-800/50 p-6 rounded-2xl font-mono text-sm leading-[1.6] text-zinc-300 whitespace-pre-wrap border border-zinc-700/50 relative z-10 shadow-inner">
                                     {smsContent}
@@ -2469,24 +2502,27 @@ export default function App() {
                                     <MessageSquare className="w-5 h-5 text-brand-accent" />
                                     <h3 className="text-lg font-black text-white">문자발송내용</h3>
                                   </div>
-                                  <button
-                                    onClick={async () => {
-                                      try {
-                                        await navigator.clipboard.writeText(smsContent);
-                                        setCopiedSMS(true);
-                                        setTimeout(() => setCopiedSMS(false), 2000);
-                                      } catch (e) { console.error('Copy failed:', e); }
-                                    }}
-                                    className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-xs font-bold transition-all border border-zinc-700 min-w-[80px]"
-                                  >
-                                    {copiedSMS ? (
-                                      <span className="text-brand-accent flex items-center gap-1">
-                                        <Check className="w-3 h-3" /> 복사됨!
-                                      </span>
-                                    ) : (
-                                      <>내용 복사</>
-                                    )}
-                                  </button>
+                                  <div className="flex items-center gap-2">
+                                    <EvernoteAddButton text={smsContent} />
+                                    <button
+                                      onClick={async () => {
+                                        try {
+                                          await navigator.clipboard.writeText(smsContent);
+                                          setCopiedSMS(true);
+                                          setTimeout(() => setCopiedSMS(false), 2000);
+                                        } catch (e) { console.error('Copy failed:', e); }
+                                      }}
+                                      className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-xs font-bold transition-all border border-zinc-700 min-w-[80px]"
+                                    >
+                                      {copiedSMS ? (
+                                        <span className="text-brand-accent flex items-center gap-1">
+                                          <Check className="w-3 h-3" /> 복사됨!
+                                        </span>
+                                      ) : (
+                                        <>내용 복사</>
+                                      )}
+                                    </button>
+                                  </div>
                                 </div>
                                 <div className="bg-zinc-800/50 p-6 rounded-2xl font-mono text-sm leading-[1.6] text-zinc-300 whitespace-pre-wrap border border-zinc-700/50 relative z-10 shadow-inner">
                                   {smsContent}
@@ -3462,24 +3498,27 @@ export default function App() {
                                     <MessageSquare className="w-5 h-5 text-brand-accent" />
                                     <h3 className="text-lg font-black text-white">문자발송내용</h3>
                                   </div>
-                                  <button
-                                    onClick={async () => {
-                                      try {
-                                        await navigator.clipboard.writeText(smsContent);
-                                        setCopiedSMS(true);
-                                        setTimeout(() => setCopiedSMS(false), 2000);
-                                      } catch (e) { console.error('Copy failed:', e); }
-                                    }}
-                                    className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-xs font-bold transition-all border border-zinc-700 min-w-[80px]"
-                                  >
-                                    {copiedSMS ? (
-                                      <span className="text-brand-accent flex items-center gap-1">
-                                        <Check className="w-3 h-3" /> 복사됨!
-                                      </span>
-                                    ) : (
-                                      <>내용 복사</>
-                                    )}
-                                  </button>
+                                  <div className="flex items-center gap-2">
+                                    <EvernoteAddButton text={smsContent} />
+                                    <button
+                                      onClick={async () => {
+                                        try {
+                                          await navigator.clipboard.writeText(smsContent);
+                                          setCopiedSMS(true);
+                                          setTimeout(() => setCopiedSMS(false), 2000);
+                                        } catch (e) { console.error('Copy failed:', e); }
+                                      }}
+                                      className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-xs font-bold transition-all border border-zinc-700 min-w-[80px]"
+                                    >
+                                      {copiedSMS ? (
+                                        <span className="text-brand-accent flex items-center gap-1">
+                                          <Check className="w-3 h-3" /> 복사됨!
+                                        </span>
+                                      ) : (
+                                        <>내용 복사</>
+                                      )}
+                                    </button>
+                                  </div>
                                 </div>
                                 <div className="bg-zinc-800/50 p-6 rounded-2xl font-mono text-sm leading-[1.6] text-zinc-300 whitespace-pre-wrap border border-zinc-700/50 relative z-10 shadow-inner">
                                   {smsContent}
