@@ -1658,6 +1658,7 @@ export default function App() {
                                 claspContractWeightNum,
                                 claspReleaseWeightNum,
                                 claspAdjustment,
+                                isHwansan,
                                 itemDownPaymentNum: 0
                               };
                             });
@@ -1668,20 +1669,13 @@ export default function App() {
                             const finalTotal = totalItemsPrice - downPaymentNum - discountNum;
 
                             // Content for Copy Preview
-                            const hasHwansan = items.some(it => it.purityKey === 'K24' && (it.line.includes('장식환산') || it.line.includes('[K18 장식환산]')));
                             const itemsSumFormula = items.map(it => formatNumber(Math.round(it.finalPrice))).join('+');
                             const itemsPartFormula = items.length > 1 ? `(${itemsSumFormula})` : itemsSumFormula;
 
                             const formulaParts = [];
-                            if (hasHwansan) {
-                              formulaParts.push(`M${formatNumber(Math.round(totalItemsPrice))}`);
-                              if (downPaymentNum > 0) formulaParts.push(`${formatNumber(downPaymentNum)}`);
-                              if (discountNum > 0) formulaParts.push(`${formatNumber(discountNum)}(할인)`);
-                            } else {
-                              formulaParts.push(`${itemsPartFormula}`);
-                              if (downPaymentNum > 0) formulaParts.push(`${formatNumber(downPaymentNum)}`);
-                              if (discountNum > 0) formulaParts.push(`${formatNumber(discountNum)}(할인)`);
-                            }
+                            formulaParts.push(`${itemsPartFormula}`);
+                            if (downPaymentNum > 0) formulaParts.push(`${formatNumber(downPaymentNum)}`);
+                            if (discountNum > 0) formulaParts.push(`${formatNumber(discountNum)}(할인)`);
 
                             const formattedTotal = Math.round(finalTotal) < 0 
                               ? `M${formatNumber(Math.abs(Math.round(finalTotal)))} 남음 (보관)` 
@@ -1689,12 +1683,14 @@ export default function App() {
 
                             const fullFormula = `${formulaParts.join(' - ')} = ${formattedTotal}`;
 
-                            const copyPreviewText = hasHwansan
-                              ? fullFormula
-                              : items.filter(it => it.line.includes('@출') || it.hasClasp).map(it => {
+                            const copyPreviewText = items.filter(it => it.line.includes('@출') || it.hasClasp).map(it => {
                                   if (it.isAtChul) {
                                     // @출 있는 경우 중량만 표기, 0을 빼고 금액만 남김
                                     return `${it.idx + 1}- ${it.itemName} ${it.contractWeightNum}돈 ▷ M${formatNumber(it.finalPrice)}`;
+                                  }
+                                  if (it.isHwansan) {
+                                    // K18 장식환산: 중량 차감 없이 제품가 그대로
+                                    return `${it.idx + 1}- K24 ${it.contractWeightNum || it.releaseWeightNum}돈 ${it.itemName} [K18 장식환산] ▷ M${formatNumber(it.finalPrice)}`;
                                   }
 
                                   const weightDiffLabel = it.diffDon < 0 ? ' 추가' : (it.diffDon > 0 ? ' 차감' : '');
@@ -1720,24 +1716,19 @@ export default function App() {
                             const smsItemsPartFormula = items.length > 1 ? `(${smsItemsSumFormula})` : smsItemsSumFormula;
                             
                             const smsParts = [];
-                            if (hasHwansan) {
-                              smsParts.push(`${formatFullPriceNoWon(totalItemsPrice)}`);
-                              if (downPaymentNum > 0) smsParts.push(`${formatFullPriceNoWon(downPaymentNum)}`);
-                              if (discountNum > 0) smsParts.push(`${formatFullPriceNoWon(discountNum)}(할인)`);
-                            } else {
-                              smsParts.push(`${smsItemsPartFormula}`);
-                              if (downPaymentNum > 0) smsParts.push(`${formatFullPriceNoWon(downPaymentNum)}`);
-                              if (discountNum > 0) smsParts.push(`${formatFullPriceNoWon(discountNum)}(할인)`);
-                            }
+                            smsParts.push(`${smsItemsPartFormula}`);
+                            if (downPaymentNum > 0) smsParts.push(`${formatFullPriceNoWon(downPaymentNum)}`);
+                            if (discountNum > 0) smsParts.push(`${formatFullPriceNoWon(discountNum)}(할인)`);
                             const smsFinalTotalStr = Math.round(finalTotal) < 0
                               ? `${formatFullPriceWithWon(Math.abs(finalTotal))} 남음 (보관)`
                               : (downPaymentNum > 0 && finalTotal > 0 ? `잔금 ${formatFullPriceWithWon(finalTotal)}` : formatFullPriceWithWon(finalTotal));
                             const smsFullFormula = smsParts.join('-') + `\n=${smsFinalTotalStr}`;
 
                             const smsContent = `♧칠보당♧\n주문하신 제품이 도착했습니다\n\n` + 
-                              (hasHwansan
-                                ? `${smsFullFormula}`
-                                : items.filter(it => it.line.includes('@출') || it.hasClasp).map(it => {
+                              (items.filter(it => it.line.includes('@출') || it.hasClasp).map(it => {
+                                    if (it.isHwansan) {
+                                      return `${it.idx + 1}- 출고 K24 ${it.releaseWeightNum || it.contractWeightNum}돈 ${it.itemName} [K18 장식환산]\n▷ ${formatFullPriceWithWonAndStorage(it.finalPrice, it.itemDownPaymentNum)}`;
+                                    }
                                     if (it.isAtChul) {
                                       // @출 있는 경우 중량만 표기, 수식내역 일체 표기 안 함
                                       const gramWeight = (Math.round(it.contractWeightNum * 3.75 * 100) / 100).toFixed(2).replace(/\.00$/, '');
