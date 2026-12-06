@@ -99,33 +99,166 @@ function getCharColors(rootNode: HTMLElement) {
   return { text, colors };
 }
 
-// 에버노트 101_Memo 노트북의 "문자발송" 노트
-const SMS_NOTE_LINK = 'evernote://view-note/f2a77f80-feb7-4b8d-50b4-0f2c4017f21a';
+// 에버노트 101_Memo 노트북의 "문자발송 🟩" 노트와 201_인환증 노트북
+const SMS_NOTE_ID = 'f2a77f80-feb7-4b8d-50b4-0f2c4017f21a';
+const SMS_NOTE_LINK = `evernote://view-note/${SMS_NOTE_ID}`;
+const ORDER_NOTEBOOK_ID = 'f3f89716-7fef-4e4d-82cb-e2712c1c8447';
+const EVERNOTE_SERVER = 'evernote';
 
-// 문자발송내용을 복사한 뒤 에버노트의 문자발송 노트를 연다. 노트 맨 위에서 붙여넣기만 하면 된다.
-function EvernoteAddButton({ text }: { text: string }) {
-  const [done, setDone] = useState(false);
+type ClaudeMcp = { callTool: (server: string, tool: string, input: Record<string, unknown>) => Promise<any> };
+
+// Claude 앱 안에서 열렸을 때만 에버노트 연결을 쓸 수 있다. 그 밖(GitHub Pages)에서는 null.
+let mcpPromise: Promise<ClaudeMcp | null> | null = null;
+const getMcp = (): Promise<ClaudeMcp | null> => {
+  if (!mcpPromise) {
+    const c = (window as any).claude;
+    mcpPromise = c?.use ? Promise.resolve(c.use('mcp')).catch(() => null) : Promise.resolve(null);
+  }
+  return mcpPromise;
+};
+
+// 커넥터 응답에서 JSON 본문을 꺼낸다.
+const payloadOf = (r: any): any => {
+  let p = r?.payload ?? r;
+  if (p?.structuredContent) p = p.structuredContent;
+  if (Array.isArray(p?.content) && typeof p.content[0]?.text === 'string') p = p.content[0].text;
+  if (typeof p === 'string') { try { p = JSON.parse(p); } catch { /* 문자열 그대로 */ } }
+  return p;
+};
+
+// "C261205 여계원-GL | 반지 …", "재가공 C261126 박지인 | 반지*" → 고객 이름
+const nameFromTitle = (title: string): string => {
+  const m = title.split('|')[0].match(/C\d{6}\S*\s+(\S+)/);
+  return m ? m[1].replace(/-[A-Za-z0-9]+$/, '') : '';
+};
+
+const escapeXml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// 체크박스 이름 → 문자발송내용 → 가로선
+const buildSmsEnml = (name: string, text: string) =>
+  `<ul style="--en-todo:true;"><li style="--en-checked:false;"><div>${escapeXml(name)}</div></li></ul>` +
+  text.split('\n').map(l => (l.trim() ? `<div>${escapeXml(l)}</div>` : '<div><br/></div>')).join('') +
+  '<div><br/></div><hr/>';
+
+function EvernoteAddButton({ text, orderText }: { text: string; orderText: string }) {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState('');
+  const [status, setStatus] = useState<{ kind: 'idle' | 'busy' | 'ok' | 'error'; msg: string }>({ kind: 'idle', msg: '' });
+  const [copied, setCopied] = useState(false);
+  const [addedText, setAddedText] = useState('');
+
+  const serial = orderText.match(/C\d{6}-[A-Za-z]+\d+/)?.[0] || '';
+
+  const onClick = async () => {
+    const mcp = await getMcp();
+    if (!mcp) {
+      // Claude 밖: 복사하고 노트를 연다
+      try {
+        await navigator.clipboard.writeText(text);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 4000);
+        window.location.href = SMS_NOTE_LINK;
+      } catch (e) { console.error('Copy failed:', e); }
+      return;
+    }
+    setOpen(true);
+    setName('');
+    if (!serial) { setStatus({ kind: 'error', msg: '주문내용에서 주문시리얼(C261107-O01 형식)을 찾지 못했습니다. 이름을 직접 입력하세요.' }); return; }
+    setStatus({ kind: 'busy', msg: `${serial} 주문노트를 찾는 중…` });
+    try {
+      const res = payloadOf(await mcp.callTool(EVERNOTE_SERVER, 'search_notes', {
+        query: `nbGuid:"${ORDER_NOTEBOOK_ID}" "${serial}"`,
+        maxResults: 5,
+      }));
+      const title: string = res?.hits?.[0]?.title || '';
+      const found = title ? nameFromTitle(title) : '';
+      setName(found);
+      setStatus(found
+        ? { kind: 'idle', msg: `주문노트: ${title}` }
+        : { kind: 'error', msg: `${serial} 주문노트를 201_인환증에서 찾지 못했습니다. 이름을 직접 입력하세요.` });
+    } catch (e: any) {
+      setStatus({ kind: 'error', msg: `에버노트 검색 실패: ${e?.code || e?.message || e}. 이름을 직접 입력하세요.` });
+    }
+  };
+
+  const onAdd = async () => {
+    const mcp = await getMcp();
+    if (!mcp || !name.trim()) return;
+    setStatus({ kind: 'busy', msg: '문자발송 노트에 추가하는 중…' });
+    try {
+      await mcp.callTool(EVERNOTE_SERVER, 'edit_note', {
+        noteId: SMS_NOTE_ID,
+        mode: 'prepend',
+        content: buildSmsEnml(name.trim(), text),
+      });
+      setAddedText(text);
+      setStatus({ kind: 'ok', msg: `문자발송 노트 맨 위에 "${name.trim()}" 항목을 추가했습니다.` });
+    } catch (e: any) {
+      setStatus({ kind: 'error', msg: `추가 실패: ${e?.code || e?.message || e}` });
+    }
+  };
+
+  const alreadyAdded = addedText === text && status.kind === 'ok';
+
   return (
-    <button
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(text);
-          setDone(true);
-          setTimeout(() => setDone(false), 4000);
-          window.location.href = SMS_NOTE_LINK;
-        } catch (e) { console.error('Copy failed:', e); }
-      }}
-      title="문자발송내용을 복사하고 에버노트 문자발송 노트를 엽니다"
-      className="px-4 py-2 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold transition-all border border-emerald-600"
-    >
-      {done ? (
-        <span className="flex items-center gap-1">
-          <Check className="w-3 h-3" /> 복사됨 · 노트 맨 위에 붙여넣기
-        </span>
-      ) : (
-        <>에버노트에 추가</>
+    <>
+      <button
+        onClick={onClick}
+        title="문자발송내용을 에버노트 문자발송 노트 맨 위에 추가합니다"
+        className="px-4 py-2 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold transition-all border border-emerald-600"
+      >
+        {copied ? (
+          <span className="flex items-center gap-1">
+            <Check className="w-3 h-3" /> 복사됨 · 노트 맨 위에 붙여넣기
+          </span>
+        ) : (
+          <>에버노트에 추가</>
+        )}
+      </button>
+      {open && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => status.kind !== 'busy' && setOpen(false)}>
+          <div
+            className="w-full max-w-md rounded-3xl bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 p-6 shadow-2xl space-y-4"
+            onClick={e => e.stopPropagation()}
+          >
+            <h3 className="text-lg font-black">문자발송 노트에 추가</h3>
+            <p className="text-xs text-zinc-500">101_Memo › 문자발송 🟩 노트 맨 위에 넣습니다: 체크박스 이름 → 문자발송내용 → 가로선</p>
+            <label className="block space-y-1.5">
+              <span className="text-xs font-bold text-zinc-500">고객 이름 {serial && `(${serial})`}</span>
+              <input
+                value={name}
+                onChange={e => setName(e.target.value)}
+                placeholder="이름"
+                disabled={status.kind === 'busy' || alreadyAdded}
+                className="w-full px-3 py-2.5 text-base bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+              />
+            </label>
+            <pre className="max-h-40 overflow-auto text-[12px] leading-relaxed bg-zinc-50 dark:bg-zinc-800 rounded-xl p-3 whitespace-pre-wrap font-mono text-zinc-600 dark:text-zinc-300">{text.split('\n======')[0]}</pre>
+            {status.msg && (
+              <p className={`text-xs font-bold ${status.kind === 'error' ? 'text-rose-600' : status.kind === 'ok' ? 'text-emerald-600' : 'text-zinc-500'}`}>{status.msg}</p>
+            )}
+            <div className="flex justify-end gap-2">
+              <button
+                onClick={() => setOpen(false)}
+                disabled={status.kind === 'busy'}
+                className="px-4 py-2.5 rounded-xl text-sm font-bold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 disabled:opacity-50"
+              >
+                {alreadyAdded ? '닫기' : '취소'}
+              </button>
+              {!alreadyAdded && (
+                <button
+                  onClick={onAdd}
+                  disabled={status.kind === 'busy' || !name.trim()}
+                  className="px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-700 hover:bg-emerald-600 text-white disabled:opacity-50"
+                >
+                  노트에 넣기
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
       )}
-    </button>
+    </>
   );
 }
 
@@ -596,7 +729,7 @@ export default function App() {
             </div>
             <div className="flex items-center gap-3">
               <span className={`text-[10px] font-bold px-3 py-1.5 rounded-full border uppercase tracking-widest transition-colors duration-300 ${isDark ? 'bg-brand-accent/20 text-brand-accent border-brand-accent/30' : 'bg-brand-accent/10 text-brand-primary border-brand-accent/20'}`}>
-                V4.1.0
+                V5.0.0
               </span>
               <button
                 onClick={toggleTheme}
@@ -1891,7 +2024,7 @@ export default function App() {
                                       <h3 className="text-lg font-black text-white">문자발송내용</h3>
                                     </div>
                                     <div className="flex items-center gap-2">
-                                      <EvernoteAddButton text={smsContent} />
+                                      <EvernoteAddButton text={smsContent} orderText={historyInput} />
                                       <button
                                         onClick={async () => {
                                           try {
@@ -2503,7 +2636,7 @@ export default function App() {
                                     <h3 className="text-lg font-black text-white">문자발송내용</h3>
                                   </div>
                                   <div className="flex items-center gap-2">
-                                    <EvernoteAddButton text={smsContent} />
+                                    <EvernoteAddButton text={smsContent} orderText={historyInput} />
                                     <button
                                       onClick={async () => {
                                         try {
@@ -3499,7 +3632,7 @@ export default function App() {
                                     <h3 className="text-lg font-black text-white">문자발송내용</h3>
                                   </div>
                                   <div className="flex items-center gap-2">
-                                    <EvernoteAddButton text={smsContent} />
+                                    <EvernoteAddButton text={smsContent} orderText={historyInput} />
                                     <button
                                       onClick={async () => {
                                         try {
