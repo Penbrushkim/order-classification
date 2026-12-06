@@ -731,7 +731,7 @@ export default function App() {
             </div>
             <div className="flex items-center gap-3">
               <span className={`text-[10px] font-bold px-3 py-1.5 rounded-full border uppercase tracking-widest transition-colors duration-300 ${isDark ? 'bg-brand-accent/20 text-brand-accent border-brand-accent/30' : 'bg-brand-accent/10 text-brand-primary border-brand-accent/20'}`}>
-                V5.0.0
+                V5.0.1
               </span>
               <button
                 onClick={toggleTheme}
@@ -2674,9 +2674,10 @@ export default function App() {
                 {activeTab === 'calculationD' && (
                   <div className="space-y-6">
                     {/* Global Inputs for Order Calculation D: 선금/할인 1배 폭, 정상가/현금가 시세 2배 폭 */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-white/40 dark:bg-zinc-800/20 p-4 rounded-2xl border border-white/50 dark:border-zinc-700/30">
-                      {/* 선금, 할인 입력란: 1열 차지 */}
-                      <div className="md:col-span-1 grid grid-cols-2 gap-2 bg-white/70 dark:bg-zinc-900/60 p-3 rounded-2xl border border-zinc-200/60 dark:border-zinc-800/80">
+                    <div className="@container bg-white/40 dark:bg-zinc-800/20 p-4 rounded-2xl border border-white/50 dark:border-zinc-700/30">
+                    <div className="grid grid-cols-1 @4xl:grid-cols-3 gap-4">
+                      {/* 선금, 할인 입력란: 넓은 화면에서 1열 차지 */}
+                      <div className="@4xl:col-span-1 grid grid-cols-2 gap-2 bg-white/70 dark:bg-zinc-900/60 p-3 rounded-2xl border border-zinc-200/60 dark:border-zinc-800/80">
                         <div className="space-y-1.5">
                           <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest ml-1">선금</label>
                           <input
@@ -2700,18 +2701,19 @@ export default function App() {
                       </div>
 
                       {/* 정상가, 현금가 시세 입력란: 2열 차지 (가로폭 2배) */}
-                      <div className="md:col-span-2 grid grid-cols-3 gap-2">
+                      <div className="@4xl:col-span-2 grid grid-cols-1 @md:grid-cols-3 gap-2">
                         {['K18', 'K14', 'K24'].map((p) => {
                           const currentPrices = marketPrices[p] || { normal: '', cash: '' };
                           const isK18 = p === 'K18';
                           const isK14 = p === 'K14';
                           const colorClass = isK18 ? 'text-brand-primary' : isK14 ? 'text-rose-600' : 'text-brand-accent';
                           return (
-                            <div key={p} className="bg-white/70 dark:bg-zinc-900/60 p-2.5 rounded-2xl border border-zinc-200/60 dark:border-zinc-800/80 space-y-1.5">
+                            <div key={p} className="@container bg-white/70 dark:bg-zinc-900/60 p-2.5 rounded-2xl border border-zinc-200/60 dark:border-zinc-800/80 space-y-1.5">
                               <div className="flex items-center justify-between">
                                 <label className={`text-xs font-black uppercase tracking-wider ${colorClass}`}>{p} 시세</label>
                               </div>
-                              <div className="grid grid-cols-2 gap-1.5">
+                              {/* 카드가 좁으면 정상가/현금가를 위아래로 */}
+                              <div className="grid grid-cols-1 @[13rem]:grid-cols-2 gap-1.5">
                                 <div>
                                   <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest pl-0.5 block mb-0.5">정상가</span>
                                   <input
@@ -2743,6 +2745,7 @@ export default function App() {
                           );
                         })}
                       </div>
+                    </div>
                     </div>
 
                     {/* Individual Item Calculations for Order Calculation D */}
