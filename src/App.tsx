@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { Copy, Check, FileText, ArrowRightLeft, Moon, Sun, Settings, Link as LinkIcon, List, Layout, Calculator, History, Smartphone, MessageSquare, Palette } from 'lucide-react';
 
 const decodeColor = (code: string): string => {
@@ -215,8 +216,8 @@ function EvernoteAddButton({ text, orderText }: { text: string; orderText: strin
           <>에버노트에 추가</>
         )}
       </button>
-      {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => status.kind !== 'busy' && setOpen(false)}>
+      {open && createPortal(
+        <div className={`${document.querySelector('.dark') ? 'dark ' : ''}fixed inset-0 z-[1000] flex items-center justify-center bg-black/50 p-4`} onClick={() => status.kind !== 'busy' && setOpen(false)}>
           <div
             className="w-full max-w-md rounded-3xl bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 p-6 shadow-2xl space-y-4"
             onClick={e => e.stopPropagation()}
@@ -256,7 +257,8 @@ function EvernoteAddButton({ text, orderText }: { text: string; orderText: strin
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
