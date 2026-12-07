@@ -141,6 +141,28 @@ const buildSmsEnml = (name: string, text: string) =>
   text.split('\n').map(l => (l.trim() ? `<div>${escapeXml(l)}</div>` : '<div><br/></div>')).join('') +
   '<div><br/></div><hr/>';
 
+const smsLinesEnml = (text: string) =>
+  text.split('\n').map(l => (l.trim() ? `<div>${escapeXml(l)}</div>` : '<div><br/></div>')).join('');
+
+// 문자발송 노트에서 "이름 + %대기 태그" 체크박스 항목을 찾아, 그 항목의 끝(다음 가로선 앞)까지의 ENML을 돌려준다.
+const TODO_UL = '<ul style="--en-todo:true;">';
+const stripTags = (s: string) => s.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ');
+const findWaitingEntry = (enml: string, name: string): string | null => {
+  let i = enml.indexOf(TODO_UL);
+  while (i !== -1) {
+    const ulEnd = enml.indexOf('</ul>', i);
+    if (ulEnd === -1) return null;
+    const label = stripTags(enml.slice(i, ulEnd));
+    const next = enml.indexOf(TODO_UL, ulEnd);
+    if (label.includes('%대기') && label.replace('%대기', ' ').split(/\s+/).includes(name)) {
+      const ends = [enml.indexOf('<hr', ulEnd), next, enml.indexOf('</en-note>', ulEnd)].filter(n => n !== -1);
+      return enml.slice(i, Math.min(...ends));
+    }
+    i = next;
+  }
+  return null;
+};
+
 function EvernoteAddButton({ text, orderText }: { text: string; orderText: string }) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');
@@ -185,15 +207,30 @@ function EvernoteAddButton({ text, orderText }: { text: string; orderText: strin
   const onAdd = async () => {
     const mcp = await getMcp();
     if (!mcp || !name.trim()) return;
+    const who = name.trim();
     setStatus({ kind: 'busy', msg: '문자발송 노트에 추가하는 중…' });
     try {
+      const note = payloadOf(await mcp.callTool(EVERNOTE_SERVER, 'get_note', { noteId: SMS_NOTE_ID }));
+      const entry = typeof note?.content === 'string' ? findWaitingEntry(note.content, who) : null;
+      if (entry) {
+        // 같은 이름 + %대기 항목이 있으면 그 문자발송내용 아래에 %%%%%%%% 구분선과 함께 붙인다
+        await mcp.callTool(EVERNOTE_SERVER, 'edit_note', {
+          noteId: SMS_NOTE_ID,
+          mode: 'replace',
+          find: entry,
+          content: entry + '<div>%%%%%%%%</div><div><br/></div>' + smsLinesEnml(text) + '<div><br/></div>',
+        });
+        setAddedText(text);
+        setStatus({ kind: 'ok', msg: `"${who}" %대기 항목의 기존 문자발송내용 아래에 추가했습니다.` });
+        return;
+      }
       await mcp.callTool(EVERNOTE_SERVER, 'edit_note', {
         noteId: SMS_NOTE_ID,
         mode: 'prepend',
-        content: buildSmsEnml(name.trim(), text),
+        content: buildSmsEnml(who, text),
       });
       setAddedText(text);
-      setStatus({ kind: 'ok', msg: `문자발송 노트 맨 위에 "${name.trim()}" 항목을 추가했습니다.` });
+      setStatus({ kind: 'ok', msg: `문자발송 노트 맨 위에 "${who}" 항목을 추가했습니다.` });
     } catch (e: any) {
       setStatus({ kind: 'error', msg: `추가 실패: ${e?.code || e?.message || e}` });
     }
@@ -223,7 +260,7 @@ function EvernoteAddButton({ text, orderText }: { text: string; orderText: strin
             onClick={e => e.stopPropagation()}
           >
             <h3 className="text-lg font-black">문자발송 노트에 추가</h3>
-            <p className="text-xs text-zinc-500">101_Memo › 문자발송 🟩 노트 맨 위에 넣습니다: 체크박스 이름 → 문자발송내용 → 가로선</p>
+            <p className="text-xs text-zinc-500">101_Memo › 문자발송 🟩 노트 맨 위에 넣습니다: 체크박스 이름 → 문자발송내용 → 가로선. 같은 이름의 %대기 항목이 있으면 그 내용 아래에 %%%%%%%% 와 함께 붙입니다.</p>
             <label className="block space-y-1.5">
               <span className="text-xs font-bold text-zinc-500">고객 이름 {serial && `(${serial})`}</span>
               <input
@@ -731,7 +768,7 @@ export default function App() {
             </div>
             <div className="flex items-center gap-3">
               <span className={`text-[10px] font-bold px-3 py-1.5 rounded-full border uppercase tracking-widest transition-colors duration-300 ${isDark ? 'bg-brand-accent/20 text-brand-accent border-brand-accent/30' : 'bg-brand-accent/10 text-brand-primary border-brand-accent/20'}`}>
-                V5.0.1
+                V5.0.2
               </span>
               <button
                 onClick={toggleTheme}
