@@ -249,7 +249,7 @@ function EvernoteAddButton({ text, orderText }: { text: string; orderText: strin
       <button
         onClick={onClick}
         title="문자발송내용을 에버노트 문자발송 노트 맨 위에 추가합니다"
-        className="px-4 py-2 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold transition-all border border-emerald-600"
+        className="px-4 py-2 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold transition-colors border border-emerald-600"
       >
         {copied ? (
           <span className="flex items-center gap-1">
@@ -265,7 +265,7 @@ function EvernoteAddButton({ text, orderText }: { text: string; orderText: strin
             className="w-full max-w-md rounded-3xl bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 p-6 shadow-2xl space-y-4"
             onClick={e => e.stopPropagation()}
           >
-            <h3 className="text-lg font-black">문자발송 노트에 추가</h3>
+            <h3 className="text-lg font-bold">문자발송 노트에 추가</h3>
             <p className="text-xs text-zinc-500">101_Memo › 문자발송 🟩 노트 맨 위에 넣습니다: 체크박스 이름 → 문자발송내용 → 가로선. 같은 이름의 %대기 항목이 있으면 그 내용 아래에 %%%%%%%% 와 함께 붙입니다.</p>
             <label className="block space-y-1.5">
               <span className="text-xs font-bold text-zinc-500">고객 이름 {serial && `(${serial})`}</span>
@@ -277,7 +277,7 @@ function EvernoteAddButton({ text, orderText }: { text: string; orderText: strin
                 className="w-full px-3 py-2.5 text-base bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
               />
             </label>
-            <pre className="max-h-40 overflow-auto text-[12px] leading-relaxed bg-zinc-50 dark:bg-zinc-800 rounded-xl p-3 whitespace-pre-wrap font-mono text-zinc-600 dark:text-zinc-300">{text.split('\n======')[0]}</pre>
+            <pre className="max-h-40 overflow-auto text-xs leading-relaxed bg-zinc-50 dark:bg-zinc-800 rounded-xl p-3 whitespace-pre-wrap font-mono text-zinc-600 dark:text-zinc-300">{text.split('\n======')[0]}</pre>
             {status.msg && (
               <p className={`text-xs font-bold ${status.kind === 'error' ? 'text-rose-600' : status.kind === 'ok' ? 'text-emerald-600' : 'text-zinc-500'}`}>{status.msg}</p>
             )}
@@ -758,7 +758,7 @@ export default function App() {
           <header className={`mb-10 flex items-start justify-between gap-4 p-6 backdrop-blur-sm rounded-3xl border shadow-sm transition-colors duration-300 ${isDark ? 'bg-zinc-900/30 border-zinc-800/50' : 'bg-white/50 border-brand-accent'}`}>
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-3">
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg transition-colors duration-300 ${isDark ? 'bg-zinc-700' : 'bg-brand-primary shadow-brand-primary/20'}`}>
+                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg transition-colors duration-300 ${isDark ? 'bg-zinc-700' : 'bg-brand-primary'}`}>
                   <ArrowRightLeft className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -768,17 +768,17 @@ export default function App() {
               </div>
             </div>
             <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 hidden md:block">
-              <span className={`text-2xl font-black italic tracking-[0.2em] select-none opacity-80 transition-colors duration-300 ${isDark ? 'text-zinc-800' : 'text-brand-accent'}`}>
+              <span className={`text-2xl font-bold select-none opacity-80 transition-colors duration-300 ${isDark ? 'text-zinc-800' : 'text-brand-accent'}`}>
                 칠 / 보 / 당
               </span>
             </div>
             <div className="flex items-center gap-3">
-              <span className={`text-[10px] font-bold px-3 py-1.5 rounded-full border uppercase tracking-widest transition-colors duration-300 ${isDark ? 'bg-brand-accent/20 text-brand-accent border-brand-accent/30' : 'bg-brand-accent/10 text-brand-primary border-brand-accent/20'}`}>
+              <span className={`text-xs font-bold px-3 py-1.5 rounded-full border transition-colors duration-300 ${isDark ? 'bg-brand-accent/20 text-brand-accent border-brand-accent/30' : 'bg-brand-accent/10 text-brand-primary border-brand-accent/20'}`}>
                 V5.0.2
               </span>
               <button
                 onClick={toggleTheme}
-                className={`flex items-center gap-1.5 px-3 py-3 rounded-2xl shadow-md border text-xs font-bold transition-all active:scale-95 ${isDark ? 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:bg-zinc-800' : 'bg-white text-brand-primary border-brand-accent hover:bg-zinc-50'}`}
+                className={`flex items-center gap-1.5 px-3 py-3 rounded-2xl shadow-md border text-xs font-bold transition-colors active:scale-[0.98] ${isDark ? 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:bg-zinc-800' : 'bg-white text-brand-primary border-brand-accent hover:bg-zinc-50'}`}
                 aria-label="Change color theme"
                 title="컬러 테마 변경"
               >
@@ -787,7 +787,7 @@ export default function App() {
               </button>
               <button
                 onClick={() => setIsDark(!isDark)}
-                className={`p-3 rounded-2xl shadow-md border transition-all active:scale-95 ${isDark ? 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:bg-zinc-800' : 'bg-white text-brand-primary border-brand-accent hover:bg-zinc-50'}`}
+                className={`p-3 rounded-2xl shadow-md border transition-colors active:scale-[0.98] ${isDark ? 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:bg-zinc-800' : 'bg-white text-brand-primary border-brand-accent hover:bg-zinc-50'}`}
                 aria-label="Toggle dark mode"
               >
                 {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
@@ -797,12 +797,12 @@ export default function App() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 h-[calc(100vh-18rem)] min-h-[600px]">
             {/* Input Section */}
-            <div className="flex flex-col bg-white dark:bg-zinc-900 rounded-[2.5rem] shadow-2xl shadow-zinc-300/50 dark:shadow-none border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+            <div className="flex flex-col bg-white dark:bg-zinc-900 rounded-3xl shadow-sm dark:shadow-none border border-zinc-200 dark:border-zinc-800 overflow-hidden">
               <div className="flex items-center justify-between px-8 py-5 border-b border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900">
-                <div className="flex items-center gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-800 rounded-2xl">
+                <div className="flex min-w-0 flex-wrap items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl">
                   <button
                     onClick={() => setActiveInputTab('input')}
-                    className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl transition-all ${
+                    className={`flex shrink-0 items-center gap-2 px-3 py-2 text-xs font-bold whitespace-nowrap rounded-lg transition-colors ${
                       activeInputTab === 'input' 
                         ? 'bg-brand-primary text-white shadow-sm'
                         : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
@@ -815,7 +815,7 @@ export default function App() {
                     onClick={() => {
                       setActiveInputTab('history');
                     }}
-                    className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl transition-all ${
+                    className={`flex shrink-0 items-center gap-2 px-3 py-2 text-xs font-bold whitespace-nowrap rounded-lg transition-colors ${
                       activeInputTab === 'history' 
                         ? 'bg-brand-accent text-zinc-900 shadow-sm'
                         : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
@@ -827,7 +827,7 @@ export default function App() {
                 </div>
                   <button 
                     onClick={activeInputTab === 'input' ? handleReset : handleHistoryReset}
-                    className={`text-xs font-bold transition-all px-4 py-2 rounded-xl ${
+                    className={`text-xs font-bold transition-colors px-4 py-2 rounded-xl ${
                       isDark ? 'text-zinc-500 hover:text-brand-accent hover:bg-brand-accent/10' : 'text-brand-secondary hover:text-brand-accent hover:bg-brand-accent/5'
                     }`}
                   >
@@ -862,12 +862,12 @@ export default function App() {
             </div>
 
             {/* Output Section */}
-            <div className="flex flex-col bg-white dark:bg-zinc-900 rounded-[2.5rem] shadow-2xl shadow-zinc-300/50 dark:shadow-none border border-zinc-200 dark:border-zinc-800 overflow-hidden">
-              <div className="flex items-center justify-between px-3 py-3 border-b border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900">
-                <div className="flex items-center gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-800 rounded-2xl">
+            <div className="flex flex-col bg-white dark:bg-zinc-900 rounded-3xl shadow-sm dark:shadow-none border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+              <div className="flex items-center justify-between gap-3 px-3 py-3 border-b border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+                <div className="flex min-w-0 flex-wrap items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl">
                   <button
                     onClick={() => setActiveTab('class1')}
-                    className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl transition-all ${
+                    className={`flex shrink-0 items-center gap-2 px-3 py-2 text-xs font-bold whitespace-nowrap rounded-lg transition-colors ${
                       activeTab === 'class1' 
                         ? 'bg-brand-primary text-white shadow-sm'
                         : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
@@ -878,7 +878,7 @@ export default function App() {
                   </button>
                   <button
                     onClick={() => setActiveTab('class2')}
-                    className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl transition-all ${
+                    className={`flex shrink-0 items-center gap-2 px-3 py-2 text-xs font-bold whitespace-nowrap rounded-lg transition-colors ${
                       activeTab === 'class2' 
                         ? 'bg-brand-primary text-white shadow-sm'
                         : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
@@ -889,7 +889,7 @@ export default function App() {
                   </button>
                   <button
                     onClick={() => setActiveTab('historyResult')}
-                    className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl transition-all ${
+                    className={`flex shrink-0 items-center gap-2 px-3 py-2 text-xs font-bold whitespace-nowrap rounded-lg transition-colors ${
                       activeTab === 'historyResult' 
                         ? 'bg-brand-accent text-zinc-900 shadow-sm'
                         : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
@@ -900,7 +900,7 @@ export default function App() {
                   </button>
                   <button
                     onClick={() => setActiveTab('calculationB')}
-                    className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl transition-all ${
+                    className={`flex shrink-0 items-center gap-2 px-3 py-2 text-xs font-bold whitespace-nowrap rounded-lg transition-colors ${
                       activeTab === 'calculationB' 
                         ? 'bg-brand-accent text-zinc-900 shadow-sm'
                         : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
@@ -911,7 +911,7 @@ export default function App() {
                   </button>
                   <button
                     onClick={() => setActiveTab('calculationC')}
-                    className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl transition-all ${
+                    className={`flex shrink-0 items-center gap-2 px-3 py-2 text-xs font-bold whitespace-nowrap rounded-lg transition-colors ${
                       activeTab === 'calculationC' 
                         ? 'bg-brand-accent text-zinc-900 shadow-sm'
                         : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
@@ -922,7 +922,7 @@ export default function App() {
                   </button>
                   <button
                     onClick={() => setActiveTab('calculationD')}
-                    className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl transition-all ${
+                    className={`flex shrink-0 items-center gap-2 px-3 py-2 text-xs font-bold whitespace-nowrap rounded-lg transition-colors ${
                       activeTab === 'calculationD' 
                         ? 'bg-brand-accent text-zinc-900 shadow-sm'
                         : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
@@ -933,7 +933,7 @@ export default function App() {
                   </button>
                   <button
                     onClick={() => setActiveTab('link')}
-                    className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-xl transition-all ${
+                    className={`flex shrink-0 items-center gap-2 px-3 py-2 text-xs font-bold whitespace-nowrap rounded-lg transition-colors ${
                       activeTab === 'link' 
                         ? 'bg-brand-primary text-white shadow-sm'
                         : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
@@ -951,8 +951,8 @@ export default function App() {
                       historyResultRef
                     )}
                     disabled={activeTab === 'historyResult' || activeTab === 'calculationB' || activeTab === 'calculationC' || activeTab === 'calculationD' ? false : !hasOutput}
-                    className={`flex items-center gap-2 text-xs font-bold text-white transition-all px-4 py-2.5 rounded-xl shadow-lg active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${
-                      isDark ? 'bg-zinc-700 hover:bg-zinc-600' : 'bg-brand-accent hover:brightness-110 shadow-brand-accent/20'
+                    className={`flex shrink-0 items-center gap-2 text-xs font-bold whitespace-nowrap text-white transition-colors px-4 py-2.5 rounded-xl active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed ${
+                      isDark ? 'bg-zinc-700 hover:bg-zinc-600' : 'bg-brand-accent hover:brightness-110'
                     }`}
                   >
                     {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -1069,7 +1069,7 @@ export default function App() {
                               }
                             }
                           }}
-                          className={`flex items-center gap-2 px-4 py-2 text-white text-xs font-bold rounded-xl shadow-md transition-all active:scale-95 ${
+                          className={`flex items-center gap-2 px-4 py-2 text-white text-xs font-bold rounded-xl shadow-md transition-colors active:scale-[0.98] ${
                             bulkCopied ? 'bg-green-600' : 'bg-brand-primary hover:bg-brand-primary/90'
                           }`}
                         >
@@ -1168,7 +1168,7 @@ export default function App() {
                                       setTimeout(() => setCopied(false), 2000);
                                     }
                                   }}
-                                  className="p-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all text-zinc-500 hover:text-brand-primary border border-zinc-200/50 dark:border-zinc-700/50 flex items-center justify-center"
+                                  className="p-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors text-zinc-500 hover:text-brand-primary border border-zinc-200/50 dark:border-zinc-700/50 flex items-center justify-center"
                                   title="이 거래처만 복사"
                                 >
                                   {copied ? <Check className="w-3.5 h-3.5 text-green-500" /> : <Copy className="w-3.5 h-3.5" />}
@@ -1325,7 +1325,7 @@ export default function App() {
                               }
                             }
                           }}
-                          className={`flex items-center gap-2 px-4 py-2 text-white text-xs font-bold rounded-xl shadow-md transition-all active:scale-95 ${
+                          className={`flex items-center gap-2 px-4 py-2 text-white text-xs font-bold rounded-xl shadow-md transition-colors active:scale-[0.98] ${
                             bulkCopied ? 'bg-green-600' : 'bg-brand-primary hover:bg-brand-primary/90'
                           }`}
                         >
@@ -1426,7 +1426,7 @@ export default function App() {
                                     setTimeout(() => setCopied(false), 2000);
                                   }
                                 }}
-                                className="p-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all text-zinc-500 hover:text-brand-primary border border-zinc-200/50 dark:border-zinc-700/50 flex items-center justify-center"
+                                className="p-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors text-zinc-500 hover:text-brand-primary border border-zinc-200/50 dark:border-zinc-700/50 flex items-center justify-center"
                                 title="이 거래처만 복사"
                               >
                                 {copied ? <Check className="w-3.5 h-3.5 text-green-500" /> : <Copy className="w-3.5 h-3.5" />}
@@ -1496,7 +1496,7 @@ export default function App() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white/40 dark:bg-zinc-800/20 p-4 rounded-2xl border border-white/50 dark:border-zinc-700/30">
                       <div className="grid grid-cols-2 gap-3">
                         <div className="space-y-1.5">
-                          <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest ml-1">선금</label>
+                          <label className="text-xs font-bold text-zinc-400 ml-1">선금</label>
                           <input
                             type="text"
                             value={downPayment}
@@ -1506,7 +1506,7 @@ export default function App() {
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest ml-1">할인(천원)</label>
+                          <label className="text-xs font-bold text-zinc-400 ml-1">할인(천원)</label>
                           <input
                             type="text"
                             value={discount}
@@ -1524,7 +1524,7 @@ export default function App() {
                           const borderClass = isK18 ? 'border-brand-primary/30 focus:border-brand-primary' : isK14 ? 'border-brand-secondary/30 focus:border-brand-secondary' : 'border-brand-accent/30 focus:border-brand-accent';
                           return (
                             <div key={p} className="space-y-1.5">
-                              <label className={`text-[10px] font-bold uppercase tracking-widest ml-1 ${colorClass}`}>{p} 시세</label>
+                              <label className={`text-xs font-bold ml-1 ${colorClass}`}>{p} 시세</label>
                               <input
                                 type="text"
                                 value={marketPrices[p]?.cash || ''}
@@ -1642,13 +1642,13 @@ export default function App() {
                               <div key={idx} className="bg-white/60 dark:bg-zinc-800/40 p-5 rounded-3xl border border-zinc-100 dark:border-zinc-700/50 shadow-sm space-y-4">
                                 <div className="flex flex-wrap items-center justify-between gap-4">
                                   <div className="flex-1 min-w-[200px]">
-                                    <p className="text-xs text-zinc-400 font-bold mb-1 uppercase tracking-tighter no-copy">{purityKey} Item</p>
-                                    <p className="text-[14px] font-medium text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-1 no-copy">{line}</p>
+                                    <p className="text-xs text-zinc-400 font-bold mb-1 tracking-tight no-copy">{purityKey}</p>
+                                    <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-1 no-copy">{line}</p>
                                   </div>
                                   <div className="flex gap-3 no-copy">
                                     {isK24 && hasClasp && !isAtChul && (
                                       <div className="space-y-1">
-                                        <label className="text-[9px] font-bold text-brand-primary uppercase tracking-widest pl-1">K18장식 계약중량</label>
+                                        <label className="text-xs font-bold text-brand-primary pl-1">K18장식 계약중량</label>
                                         <input
                                           type="text"
                                           value={claspWeights[claspIdx] || '0'}
@@ -1663,7 +1663,7 @@ export default function App() {
                                       </div>
                                     )}
                                     <div className="space-y-1">
-                                      <label className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest pl-1">제품가(천원)</label>
+                                      <label className="text-xs font-bold text-zinc-400 pl-1">제품가(천원)</label>
                                       <input
                                         type="text"
                                         value={currentItem.productPrice}
@@ -1687,7 +1687,7 @@ export default function App() {
                                         <div className="text-sm">
                                           <div>
                                             <span className="font-bold text-brand-primary dark:text-brand-accent">{idx + 1}- {itemName} {contractWeightNum}돈</span>
-                                            <span className="ml-2 px-1.5 py-0.5 text-[10px] font-bold rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400">@출 (계약중량)</span>
+                                            <span className="ml-2 px-1.5 py-0.5 text-xs font-bold rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400">@출 (계약중량)</span>
                                           </div>
                                         </div>
                                       </div>
@@ -1748,7 +1748,7 @@ export default function App() {
                                             </div>
                                           )
                                         ) : (
-                                          <span className="text-zinc-300 italic font-normal no-copy">제품가를 입력하면 최종 정산액이 계산됩니다.</span>
+                                          <span className="text-zinc-300 font-normal no-copy">제품가를 입력하면 최종 정산액이 계산됩니다.</span>
                                         )}
                                       </span>
                                     </div>
@@ -1763,7 +1763,7 @@ export default function App() {
                       })()}
                     </div>
                       
-                      {/* Final Total Calculation Summary */}
+                      {/* 최종 금액 Calculation Summary */}
                       {historyInput.trim() && (
                         <div className="space-y-6">
                           {(() => {
@@ -1981,10 +1981,10 @@ export default function App() {
                             return (
                               <div className="space-y-6">
                                 {/* Summary Card - Reduced height and width for compact look */}
-                                <div className="p-5 bg-brand-accent dark:bg-brand-accent/20 rounded-[2rem] text-zinc-900 dark:text-zinc-100 border border-brand-accent/50 dark:border-brand-accent/30 shadow-lg max-w-xl mx-auto md:mx-0">
+                                <div className="p-5 bg-zinc-50 dark:bg-zinc-800/60 rounded-2xl text-zinc-900 dark:text-zinc-100 border border-zinc-900/10 dark:border-white/10 max-w-xl mx-auto md:mx-0">
                                   <div className="flex items-center gap-3 mb-3 no-copy">
                                     <Calculator className="w-5 h-5 text-brand-primary dark:text-brand-accent" />
-                                    <h3 className="text-base font-black">최종 합산 결과</h3>
+                                    <h3 className="text-base font-bold">최종 합산 결과</h3>
                                   </div>
                                   
                                   <div className="space-y-2.5 font-medium opacity-90">
@@ -1994,20 +1994,20 @@ export default function App() {
                                     </div>
                                     <div className="flex justify-between items-center text-xs no-copy">
                                       <span>선금 차감</span>
-                                      <span className="font-mono text-brand-accent">- {formatNumber(downPaymentNum)}</span>
+                                      <span className="font-mono text-zinc-500 dark:text-zinc-400">- {formatNumber(downPaymentNum)}</span>
                                     </div>
                                     {discountNum > 0 && (
                                       <div className="flex justify-between items-center text-xs no-copy">
                                         <span>할인</span>
-                                        <span className="font-mono text-brand-accent">- {formatNumber(discountNum)}</span>
+                                        <span className="font-mono text-zinc-500 dark:text-zinc-400">- {formatNumber(discountNum)}</span>
                                       </div>
                                     )}
                                     <div className="pt-2 flex justify-between items-end border-t border-brand-accent/40 no-copy">
-                                      <span className="text-brand-accent font-black text-[9px] uppercase tracking-widest">
-                                        Final Total
+                                      <span className="text-brand-accent font-bold text-xs ">
+                                        최종 금액
                                       </span>
                                       <div className="text-right">
-                                        <p className="text-2xl font-black tracking-tighter">
+                                        <p className="text-2xl font-bold tracking-tight">
                                           {finalTotal < 0 ? (
                                             <>M<span className="underline decoration-brand-accent decoration-2 underline-offset-4">{formatNumber(Math.abs(Math.round(finalTotal)))}</span> 남음 (보관)</>
                                           ) : (
@@ -2021,18 +2021,18 @@ export default function App() {
                                     </div>
                                     
                                     <div className="mt-3 pt-3 border-t border-white/10 no-copy" />
-                                    <div className="text-left font-mono text-[11px] leading-relaxed">
+                                    <div className="text-left font-mono text-xs leading-relaxed">
                                       {fullFormula}
                                     </div>
                                   </div>
                                 </div>
 
                                 {/* Copy Preview Section */}
-                                <div className="bg-white/40 dark:bg-zinc-800/20 p-6 rounded-[2rem] border border-white/50 dark:border-zinc-700/30 no-copy">
+                                <div className="bg-white/40 dark:bg-zinc-800/20 p-6 rounded-2xl border border-white/50 dark:border-zinc-700/30 no-copy">
                                   <div className="flex items-center justify-between mb-4">
                                     <div className="flex items-center gap-2">
                                       <Copy className="w-4 h-4 text-zinc-400" />
-                                      <h3 className="text-sm font-bold text-zinc-500 uppercase tracking-wider">복사 내용 미리보기</h3>
+                                      <h3 className="text-sm font-bold text-zinc-500 ">복사 내용 미리보기</h3>
                                     </div>
                                     <button
                                       onClick={async () => {
@@ -2042,7 +2042,7 @@ export default function App() {
                                           setTimeout(() => setCopiedPreview(false), 2000);
                                         } catch (e) { console.error('Copy failed:', e); }
                                       }}
-                                      className="px-3 py-1.5 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-lg text-xs font-bold transition-all border border-zinc-200 dark:border-zinc-700 flex items-center gap-2"
+                                      className="px-3 py-1.5 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-lg text-xs font-bold transition-colors border border-zinc-200 dark:border-zinc-700 flex items-center gap-2"
                                     >
                                       {copiedPreview ? (
                                         <span className="text-brand-primary flex items-center gap-1">
@@ -2053,20 +2053,20 @@ export default function App() {
                                       )}
                                     </button>
                                   </div>
-                                  <div className="bg-white/60 dark:bg-zinc-900/40 p-4 rounded-xl font-mono text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400 whitespace-pre-wrap border border-zinc-100 dark:border-zinc-800 shadow-inner">
+                                  <div className="bg-white/60 dark:bg-zinc-900/40 p-4 rounded-xl font-mono text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 whitespace-pre-wrap border border-zinc-100 dark:border-zinc-800 shadow-inner">
                                     {copyPreviewText}
                                   </div>
                                 </div>
 
                                 {/* SMS Content Section */}
-                                <div className="bg-zinc-900 text-zinc-100 p-6 rounded-[2.5rem] border border-zinc-800 shadow-2xl relative overflow-hidden no-copy">
+                                <div className="bg-zinc-900 text-zinc-100 p-6 rounded-2xl border border-zinc-800 relative overflow-hidden no-copy">
                                   <div className="absolute top-0 right-0 p-8 opacity-5">
                                     <Smartphone className="w-32 h-32" />
                                   </div>
                                   <div className="flex items-center justify-between mb-6 relative z-10">
                                     <div className="flex items-center gap-2">
                                       <MessageSquare className="w-5 h-5 text-brand-accent" />
-                                      <h3 className="text-lg font-black text-white">문자발송내용</h3>
+                                      <h3 className="text-lg font-bold text-white">문자발송내용</h3>
                                     </div>
                                     <div className="flex items-center gap-2">
                                       <EvernoteAddButton text={smsContent} orderText={historyInput} />
@@ -2078,7 +2078,7 @@ export default function App() {
                                             setTimeout(() => setCopiedSMS(false), 2000);
                                           } catch (e) { console.error('Copy failed:', e); }
                                         }}
-                                        className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-xs font-bold transition-all border border-zinc-700 min-w-[80px]"
+                                        className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-xs font-bold transition-colors border border-zinc-700 min-w-[80px]"
                                       >
                                         {copiedSMS ? (
                                           <span className="text-brand-accent flex items-center gap-1">
@@ -2114,7 +2114,7 @@ export default function App() {
                           const borderClass = isK18 ? 'border-brand-primary/30 focus:border-brand-primary' : isK14 ? 'border-brand-secondary/30 focus:border-brand-secondary' : 'border-brand-accent/30 focus:border-brand-accent';
                           return (
                             <div key={p} className="space-y-1.5">
-                              <label className={`text-[10px] font-bold uppercase tracking-widest ml-1 ${colorClass}`}>{p} 시세</label>
+                              <label className={`text-xs font-bold ml-1 ${colorClass}`}>{p} 시세</label>
                               <input
                                 type="text"
                                 value={marketPrices[p]?.cash || ''}
@@ -2232,13 +2232,13 @@ export default function App() {
                               <div key={idx} className="bg-white/60 dark:bg-zinc-800/40 p-5 rounded-3xl border border-zinc-100 dark:border-zinc-700/50 shadow-sm space-y-4">
                                 <div className="flex flex-wrap items-center justify-between gap-4">
                                   <div className="flex-1 min-w-[200px]">
-                                    <p className="text-xs text-zinc-400 font-bold mb-1 uppercase tracking-tighter no-copy">{purityKey} Item</p>
-                                    <p className="text-[14px] font-medium text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-1 no-copy">{line}</p>
+                                    <p className="text-xs text-zinc-400 font-bold mb-1 tracking-tight no-copy">{purityKey}</p>
+                                    <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-1 no-copy">{line}</p>
                                   </div>
                                   <div className="flex gap-2 flex-wrap sm:flex-nowrap no-copy">
                                     {isK24 && hasClasp && !isAtChul && (
                                       <div className="space-y-1">
-                                        <label className="text-[9px] font-bold text-brand-primary uppercase tracking-widest pl-1">K18장식 계약중량</label>
+                                        <label className="text-xs font-bold text-brand-primary pl-1">K18장식 계약중량</label>
                                         <input
                                           type="text"
                                           value={claspWeights[claspIdx] || '0'}
@@ -2253,7 +2253,7 @@ export default function App() {
                                       </div>
                                     )}
                                     <div className="space-y-1">
-                                      <label className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest pl-1">제품가(천원)</label>
+                                      <label className="text-xs font-bold text-zinc-400 pl-1">제품가(천원)</label>
                                       <input
                                         type="text"
                                         value={currentItem.productPrice}
@@ -2266,7 +2266,7 @@ export default function App() {
                                       />
                                     </div>
                                     <div className="space-y-1">
-                                      <label className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest pl-1">선금</label>
+                                      <label className="text-xs font-bold text-zinc-400 pl-1">선금</label>
                                       <input
                                         type="text"
                                         value={currentItem.downPayment}
@@ -2279,7 +2279,7 @@ export default function App() {
                                       />
                                     </div>
                                     <div className="space-y-1">
-                                      <label className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest pl-1">할인(천원)</label>
+                                      <label className="text-xs font-bold text-zinc-400 pl-1">할인(천원)</label>
                                       <input
                                         type="text"
                                         value={currentItem.discount}
@@ -2302,7 +2302,7 @@ export default function App() {
                                         <div className="text-sm">
                                           <div>
                                             <span className="font-bold text-brand-primary dark:text-brand-accent">{idx + 1}- {itemName} {contractWeightNum}돈</span>
-                                            <span className="ml-2 px-1.5 py-0.5 text-[10px] font-bold rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400">@출 (계약중량)</span>
+                                            <span className="ml-2 px-1.5 py-0.5 text-xs font-bold rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400">@출 (계약중량)</span>
                                           </div>
                                         </div>
                                       </div>
@@ -2386,7 +2386,7 @@ export default function App() {
                                             </div>
                                           )
                                         ) : (
-                                          <span className="text-zinc-300 italic font-normal no-copy">제품가를 입력하면 최종 정산액이 계산됩니다.</span>
+                                          <span className="text-zinc-300 font-normal no-copy">제품가를 입력하면 최종 정산액이 계산됩니다.</span>
                                         )}
                                       </span>
                                     </div>
@@ -2410,7 +2410,7 @@ export default function App() {
                       })()}
                     </div>
 
-                    {/* Final Total Calculation Summary for C */}
+                    {/* 최종 금액 Calculation Summary for C */}
                     {historyInput.trim() && (
                       <div className="space-y-6">
                         {(() => {
@@ -2601,10 +2601,10 @@ export default function App() {
 
                           return (
                             <div className="space-y-6">
-                              <div className="p-5 bg-brand-accent dark:bg-brand-accent/20 rounded-[2rem] text-zinc-900 dark:text-zinc-100 border border-brand-accent/50 dark:border-brand-accent/30 shadow-lg max-w-xl mx-auto md:mx-0">
+                              <div className="p-5 bg-zinc-50 dark:bg-zinc-800/60 rounded-2xl text-zinc-900 dark:text-zinc-100 border border-zinc-900/10 dark:border-white/10 max-w-xl mx-auto md:mx-0">
                                 <div className="flex items-center gap-3 mb-3 no-copy">
                                   <Calculator className="w-5 h-5 text-brand-primary dark:text-brand-accent" />
-                                  <h3 className="text-base font-black">최종 합산 결과 (개별 선금/할인 반영)</h3>
+                                  <h3 className="text-base font-bold">최종 합산 결과 (개별 선금/할인 반영)</h3>
                                 </div>
                                 
                                 <div className="space-y-2.5 font-medium opacity-90">
@@ -2615,19 +2615,19 @@ export default function App() {
                                   {totalDownPayments > 0 && (
                                     <div className="flex justify-between items-center text-xs no-copy">
                                       <span>총 선금 차감</span>
-                                      <span className="font-mono text-brand-accent">- {formatNumber(totalDownPayments)}</span>
+                                      <span className="font-mono text-zinc-500 dark:text-zinc-400">- {formatNumber(totalDownPayments)}</span>
                                     </div>
                                   )}
                                   {totalDiscounts > 0 && (
                                     <div className="flex justify-between items-center text-xs no-copy">
                                       <span>총 할인 차감</span>
-                                      <span className="font-mono text-brand-accent">- {formatNumber(totalDiscounts)}</span>
+                                      <span className="font-mono text-zinc-500 dark:text-zinc-400">- {formatNumber(totalDiscounts)}</span>
                                     </div>
                                   )}
                                   <div className="pt-2 flex justify-between items-end border-t border-brand-accent/40 no-copy">
-                                    <span className="text-brand-accent font-black text-[9px] uppercase tracking-widest">Final Total</span>
+                                    <span className="text-brand-accent font-bold text-xs ">최종 금액</span>
                                     <div className="text-right">
-                                      <p className="text-2xl font-black tracking-tighter">
+                                      <p className="text-2xl font-bold tracking-tight">
                                         {grandTotal < 0 ? (
                                           <>M<span className="underline decoration-brand-accent decoration-2 underline-offset-4">{formatNumber(Math.abs(Math.round(grandTotal)))}</span> 남음 (보관)</>
                                         ) : totalDownPayments > 0 && grandTotal > 0 ? (
@@ -2641,11 +2641,11 @@ export default function App() {
                                 </div>
                               </div>
 
-                              <div className="bg-white/40 dark:bg-zinc-800/20 p-6 rounded-[2rem] border border-white/50 dark:border-zinc-700/30 no-copy">
+                              <div className="bg-white/40 dark:bg-zinc-800/20 p-6 rounded-2xl border border-white/50 dark:border-zinc-700/30 no-copy">
                                 <div className="flex items-center justify-between mb-4">
                                   <div className="flex items-center gap-2">
                                     <Copy className="w-4 h-4 text-zinc-400" />
-                                    <h3 className="text-sm font-bold text-zinc-500 uppercase tracking-wider">복사 내용 미리보기</h3>
+                                    <h3 className="text-sm font-bold text-zinc-500 ">복사 내용 미리보기</h3>
                                   </div>
                                   <button
                                     onClick={async () => {
@@ -2655,7 +2655,7 @@ export default function App() {
                                         setTimeout(() => setCopiedPreview(false), 2000);
                                       } catch (e) { console.error('Copy failed:', e); }
                                     }}
-                                    className="px-3 py-1.5 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-lg text-xs font-bold transition-all border border-zinc-200 dark:border-zinc-700 flex items-center gap-2"
+                                    className="px-3 py-1.5 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-lg text-xs font-bold transition-colors border border-zinc-200 dark:border-zinc-700 flex items-center gap-2"
                                   >
                                     {copiedPreview ? (
                                       <span className="text-brand-primary flex items-center gap-1">
@@ -2666,19 +2666,19 @@ export default function App() {
                                     )}
                                   </button>
                                 </div>
-                                <div className="bg-white/60 dark:bg-zinc-900/40 p-4 rounded-xl font-mono text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400 whitespace-pre-wrap border border-zinc-100 dark:border-zinc-800 shadow-inner">
+                                <div className="bg-white/60 dark:bg-zinc-900/40 p-4 rounded-xl font-mono text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 whitespace-pre-wrap border border-zinc-100 dark:border-zinc-800 shadow-inner">
                                   {copyPreviewText}
                                 </div>
                               </div>
 
-                              <div className="bg-zinc-900 text-zinc-100 p-6 rounded-[2.5rem] border border-zinc-800 shadow-2xl relative overflow-hidden no-copy">
+                              <div className="bg-zinc-900 text-zinc-100 p-6 rounded-2xl border border-zinc-800 relative overflow-hidden no-copy">
                                 <div className="absolute top-0 right-0 p-8 opacity-5">
                                   <Smartphone className="w-32 h-32" />
                                 </div>
                                 <div className="flex items-center justify-between mb-6 relative z-10">
                                   <div className="flex items-center gap-2">
                                     <MessageSquare className="w-5 h-5 text-brand-accent" />
-                                    <h3 className="text-lg font-black text-white">문자발송내용</h3>
+                                    <h3 className="text-lg font-bold text-white">문자발송내용</h3>
                                   </div>
                                   <div className="flex items-center gap-2">
                                     <EvernoteAddButton text={smsContent} orderText={historyInput} />
@@ -2690,7 +2690,7 @@ export default function App() {
                                           setTimeout(() => setCopiedSMS(false), 2000);
                                         } catch (e) { console.error('Copy failed:', e); }
                                       }}
-                                      className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-xs font-bold transition-all border border-zinc-700 min-w-[80px]"
+                                      className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-xs font-bold transition-colors border border-zinc-700 min-w-[80px]"
                                     >
                                       {copiedSMS ? (
                                         <span className="text-brand-accent flex items-center gap-1">
@@ -2722,7 +2722,7 @@ export default function App() {
                       {/* 선금, 할인 입력란: 넓은 화면에서 1열 차지 */}
                       <div className="@4xl:col-span-1 grid grid-cols-2 gap-2 bg-white/70 dark:bg-zinc-900/60 p-3 rounded-2xl border border-zinc-200/60 dark:border-zinc-800/80">
                         <div className="space-y-1.5">
-                          <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest ml-1">선금</label>
+                          <label className="text-xs font-bold text-zinc-400 ml-1">선금</label>
                           <input
                             type="text"
                             value={downPayment}
@@ -2732,7 +2732,7 @@ export default function App() {
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest ml-1">할인(천원)</label>
+                          <label className="text-xs font-bold text-zinc-400 ml-1">할인(천원)</label>
                           <input
                             type="text"
                             value={discount}
@@ -2753,12 +2753,12 @@ export default function App() {
                           return (
                             <div key={p} className="@container bg-white/70 dark:bg-zinc-900/60 p-2.5 rounded-2xl border border-zinc-200/60 dark:border-zinc-800/80 space-y-1.5">
                               <div className="flex items-center justify-between">
-                                <label className={`text-xs font-black uppercase tracking-wider ${colorClass}`}>{p} 시세</label>
+                                <label className={`text-xs font-bold ${colorClass}`}>{p} 시세</label>
                               </div>
                               {/* 카드가 좁으면 정상가/현금가를 위아래로 */}
                               <div className="grid grid-cols-1 @[13rem]:grid-cols-2 gap-1.5">
                                 <div>
-                                  <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest pl-0.5 block mb-0.5">정상가</span>
+                                  <span className="text-xs font-bold text-zinc-400 pl-0.5 block mb-0.5">정상가</span>
                                   <input
                                     type="text"
                                     value={currentPrices.normal}
@@ -2771,7 +2771,7 @@ export default function App() {
                                   />
                                 </div>
                                 <div>
-                                  <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest pl-0.5 block mb-0.5">현금가</span>
+                                  <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 pl-0.5 block mb-0.5">현금가</span>
                                   <input
                                     type="text"
                                     value={currentPrices.cash}
@@ -2956,7 +2956,7 @@ export default function App() {
                               <div key={idx} className="bg-white/60 dark:bg-zinc-800/40 p-4 rounded-2xl border border-white/80 dark:border-zinc-700/50 shadow-sm space-y-3">
                                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800 pb-2">
                                   <div className="flex items-center gap-2">
-                                    <span className="text-xs font-black bg-brand-primary/10 dark:bg-brand-accent/20 text-brand-primary dark:text-brand-accent px-2 py-0.5 rounded-md">
+                                    <span className="text-xs font-bold bg-brand-primary/10 dark:bg-brand-accent/20 text-brand-primary dark:text-brand-accent px-2 py-0.5 rounded-md">
                                       #{idx + 1}
                                     </span>
                                     <span className="text-sm font-bold text-zinc-700 dark:text-zinc-200">
@@ -2966,7 +2966,7 @@ export default function App() {
                                   <div className="flex items-center gap-2">
                                     {!isAtChul && !hasTextRelease && (
                                       <div className="space-y-1">
-                                        <label className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest pl-1">출고중량</label>
+                                        <label className="text-xs font-bold text-zinc-400 pl-1">출고중량</label>
                                         <input
                                           type="text"
                                           value={releaseWeight}
@@ -2981,7 +2981,7 @@ export default function App() {
                                     )}
                                     {isK24 && hasClasp && !isAtChul && (
                                       <div className="space-y-1">
-                                        <label className="text-[9px] font-bold text-brand-primary uppercase tracking-widest pl-1">K18장식 계약중량</label>
+                                        <label className="text-xs font-bold text-brand-primary pl-1">K18장식 계약중량</label>
                                         <input
                                           type="text"
                                           value={claspWeights[claspIdx] || '0'}
@@ -2996,7 +2996,7 @@ export default function App() {
                                       </div>
                                     )}
                                     <div className="space-y-1">
-                                      <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest pl-1">정상 제품가(천원)</label>
+                                      <label className="text-xs font-bold text-zinc-500 pl-1">정상 제품가(천원)</label>
                                       <input
                                         type="text"
                                         value={currentItem.productPriceNormal ?? currentItem.productPrice ?? ''}
@@ -3016,7 +3016,7 @@ export default function App() {
                                       />
                                     </div>
                                     <div className="space-y-1">
-                                      <label className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest pl-1">현금 제품가(천원)</label>
+                                      <label className="text-xs font-bold text-emerald-600 dark:text-emerald-400 pl-1">현금 제품가(천원)</label>
                                       <input
                                         type="text"
                                         value={currentItem.productPriceCash ?? ''}
@@ -3032,7 +3032,7 @@ export default function App() {
                                       />
                                     </div>
                                     <div className="space-y-1">
-                                      <label className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest pl-1">선금</label>
+                                      <label className="text-xs font-bold text-zinc-400 pl-1">선금</label>
                                       <input
                                         type="text"
                                         value={currentItem.downPayment}
@@ -3045,7 +3045,7 @@ export default function App() {
                                       />
                                     </div>
                                     <div className="space-y-1">
-                                      <label className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest pl-1">할인(천원)</label>
+                                      <label className="text-xs font-bold text-zinc-400 pl-1">할인(천원)</label>
                                       <input
                                         type="text"
                                         value={currentItem.discount}
@@ -3070,7 +3070,7 @@ export default function App() {
                                           {idx + 1}- {isK24 ? `${purityKey} ${contractWeightNum || releaseWeightNum}돈 ${itemName}` : itemName}
                                         </span>
                                         {isAtChul ? (
-                                          <span className="px-1.5 py-0.5 text-[10px] font-bold rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400">
+                                          <span className="px-1.5 py-0.5 text-xs font-bold rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400">
                                             @출 (계약중량 {contractWeightNum}돈 적용)
                                           </span>
                                         ) : (
@@ -3114,7 +3114,7 @@ export default function App() {
                                     {/* 정상가 내역 */}
                                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                                       <div className="flex items-center gap-2">
-                                        <span className="px-1.5 py-0.5 rounded font-bold text-[10px] bg-brand-primary/10 text-brand-primary dark:bg-brand-accent/20 dark:text-brand-accent whitespace-nowrap">
+                                        <span className="px-1.5 py-0.5 rounded font-bold text-xs bg-brand-primary/10 text-brand-primary dark:bg-brand-accent/20 dark:text-brand-accent whitespace-nowrap">
                                           [정상가]
                                         </span>
                                         {productPriceNormalNum > 0 ? (
@@ -3143,7 +3143,7 @@ export default function App() {
                                             )}
                                           </span>
                                         ) : (
-                                          <span className="text-zinc-400 italic text-[11px]">
+                                          <span className="text-zinc-400 text-xs">
                                             정상 제품가 미입력 {!isAtChul && totalAdjustmentNormal !== 0 ? `(시세 정산: ${formatNumber(absAdjustmentNormal)} ${isAdditionNormal ? '추가' : '차감'})` : ''}
                                           </span>
                                         )}
@@ -3158,7 +3158,7 @@ export default function App() {
                                             <span className="text-brand-primary dark:text-white">C{formatNumber(finalPriceNormal)}</span>
                                           )
                                         ) : (
-                                          <span className="text-zinc-400 font-mono text-[11px]">-</span>
+                                          <span className="text-zinc-400 font-mono text-xs">-</span>
                                         )}
                                       </div>
                                     </div>
@@ -3166,7 +3166,7 @@ export default function App() {
                                     {/* 현금가 내역 */}
                                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs pt-2 border-t border-zinc-200/50 dark:border-zinc-800/50">
                                       <div className="flex items-center gap-2">
-                                        <span className="px-1.5 py-0.5 rounded font-bold text-[10px] bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 whitespace-nowrap">
+                                        <span className="px-1.5 py-0.5 rounded font-bold text-xs bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 whitespace-nowrap">
                                           [현금가]
                                         </span>
                                         {productPriceCashNum > 0 ? (
@@ -3195,7 +3195,7 @@ export default function App() {
                                             )}
                                           </span>
                                         ) : (
-                                          <span className="text-zinc-400 italic text-[11px]">
+                                          <span className="text-zinc-400 text-xs">
                                             현금 제품가 미입력 {!isAtChul && totalAdjustmentCash !== 0 ? `(시세 정산: ${formatNumber(absAdjustmentCash)} ${isAdditionCash ? '추가' : '차감'})` : ''}
                                           </span>
                                         )}
@@ -3210,7 +3210,7 @@ export default function App() {
                                             <span className="text-emerald-700 dark:text-emerald-400">M{formatNumber(finalPriceCash)}</span>
                                           )
                                         ) : (
-                                          <span className="text-zinc-400 font-mono text-[11px]">-</span>
+                                          <span className="text-zinc-400 font-mono text-xs">-</span>
                                         )}
                                       </div>
                                     </div>
@@ -3579,10 +3579,10 @@ export default function App() {
 
                           return (
                             <div className="space-y-6">
-                              <div className="p-5 bg-brand-accent dark:bg-brand-accent/20 rounded-[2rem] text-zinc-900 dark:text-zinc-100 border border-brand-accent/50 dark:border-brand-accent/30 shadow-lg max-w-xl mx-auto md:mx-0">
+                              <div className="p-5 bg-zinc-50 dark:bg-zinc-800/60 rounded-2xl text-zinc-900 dark:text-zinc-100 border border-zinc-900/10 dark:border-white/10 max-w-xl mx-auto md:mx-0">
                                 <div className="flex items-center gap-3 mb-3 no-copy">
                                   <Calculator className="w-5 h-5 text-brand-primary dark:text-brand-accent" />
-                                  <h3 className="text-base font-black">최종 합산 결과 (정상가 / 현금가)</h3>
+                                  <h3 className="text-base font-bold">최종 합산 결과 (정상가 / 현금가)</h3>
                                 </div>
                                 
                                 <div className="space-y-2.5 font-medium opacity-90">
@@ -3599,19 +3599,19 @@ export default function App() {
                                   {totalDownPayments > 0 && (
                                     <div className="flex justify-between items-center text-xs no-copy">
                                       <span>총 선금 차감</span>
-                                      <span className="font-mono text-brand-accent">- {formatNumber(totalDownPayments)}</span>
+                                      <span className="font-mono text-zinc-500 dark:text-zinc-400">- {formatNumber(totalDownPayments)}</span>
                                     </div>
                                   )}
                                   {totalDiscounts > 0 && (
                                     <div className="flex justify-between items-center text-xs no-copy">
                                       <span>총 할인 차감</span>
-                                      <span className="font-mono text-brand-accent">- {formatNumber(totalDiscounts)}</span>
+                                      <span className="font-mono text-zinc-500 dark:text-zinc-400">- {formatNumber(totalDiscounts)}</span>
                                     </div>
                                   )}
                                   <div className="pt-2 flex justify-between items-end border-t border-brand-accent/40 no-copy">
-                                    <span className="text-brand-accent font-black text-[9px] uppercase tracking-widest">정상가 Final Total</span>
+                                    <span className="text-brand-accent font-bold text-xs ">정상가 최종 금액</span>
                                     <div className="text-right">
-                                      <p className="text-2xl font-black tracking-tighter">
+                                      <p className="text-2xl font-bold tracking-tight">
                                         {grandTotalNormal < 0 ? (
                                           <>C<span className="underline decoration-brand-accent decoration-2 underline-offset-4">{formatNumber(Math.abs(Math.round(grandTotalNormal)))}</span> 남음 (보관)</>
                                         ) : totalDownPayments > 0 && grandTotalNormal > 0 ? (
@@ -3624,9 +3624,9 @@ export default function App() {
                                   </div>
 
                                   <div className="pt-2 flex justify-between items-end border-t border-emerald-500/40 no-copy">
-                                    <span className="text-emerald-700 dark:text-emerald-400 font-black text-[9px] uppercase tracking-widest">현금가 Final Total</span>
+                                    <span className="text-emerald-700 dark:text-emerald-400 font-bold text-xs ">현금가 최종 금액</span>
                                     <div className="text-right">
-                                      <p className="text-2xl font-black tracking-tighter text-emerald-800 dark:text-emerald-300">
+                                      <p className="text-2xl font-bold tracking-tight text-emerald-800 dark:text-emerald-300">
                                         {grandTotalCash < 0 ? (
                                           <>M<span className="underline decoration-emerald-500 decoration-2 underline-offset-4">{formatNumber(Math.abs(Math.round(grandTotalCash)))}</span> 남음 (보관)</>
                                         ) : totalDownPayments > 0 && grandTotalCash > 0 ? (
@@ -3640,11 +3640,11 @@ export default function App() {
                                 </div>
                               </div>
 
-                              <div className="bg-white/40 dark:bg-zinc-800/20 p-6 rounded-[2rem] border border-white/50 dark:border-zinc-700/30 no-copy">
+                              <div className="bg-white/40 dark:bg-zinc-800/20 p-6 rounded-2xl border border-white/50 dark:border-zinc-700/30 no-copy">
                                 <div className="flex items-center justify-between mb-4">
                                   <div className="flex items-center gap-2">
                                     <Copy className="w-4 h-4 text-zinc-400" />
-                                    <h3 className="text-sm font-bold text-zinc-500 uppercase tracking-wider">복사 내용 미리보기</h3>
+                                    <h3 className="text-sm font-bold text-zinc-500 ">복사 내용 미리보기</h3>
                                   </div>
                                   <button
                                     onClick={async () => {
@@ -3654,7 +3654,7 @@ export default function App() {
                                         setTimeout(() => setCopiedPreview(false), 2000);
                                       } catch (e) { console.error('Copy failed:', e); }
                                     }}
-                                    className="px-3 py-1.5 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-lg text-xs font-bold transition-all border border-zinc-200 dark:border-zinc-700 flex items-center gap-2"
+                                    className="px-3 py-1.5 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-lg text-xs font-bold transition-colors border border-zinc-200 dark:border-zinc-700 flex items-center gap-2"
                                   >
                                     {copiedPreview ? (
                                       <span className="text-brand-primary flex items-center gap-1">
@@ -3665,19 +3665,19 @@ export default function App() {
                                     )}
                                   </button>
                                 </div>
-                                <div className="bg-white/60 dark:bg-zinc-900/40 p-4 rounded-xl font-mono text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400 whitespace-pre-wrap border border-zinc-100 dark:border-zinc-800 shadow-inner">
+                                <div className="bg-white/60 dark:bg-zinc-900/40 p-4 rounded-xl font-mono text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 whitespace-pre-wrap border border-zinc-100 dark:border-zinc-800 shadow-inner">
                                   {copyPreviewText}
                                 </div>
                               </div>
 
-                              <div className="bg-zinc-900 text-zinc-100 p-6 rounded-[2.5rem] border border-zinc-800 shadow-2xl relative overflow-hidden no-copy">
+                              <div className="bg-zinc-900 text-zinc-100 p-6 rounded-2xl border border-zinc-800 relative overflow-hidden no-copy">
                                 <div className="absolute top-0 right-0 p-8 opacity-5">
                                   <Smartphone className="w-32 h-32" />
                                 </div>
                                 <div className="flex items-center justify-between mb-6 relative z-10">
                                   <div className="flex items-center gap-2">
                                     <MessageSquare className="w-5 h-5 text-brand-accent" />
-                                    <h3 className="text-lg font-black text-white">문자발송내용</h3>
+                                    <h3 className="text-lg font-bold text-white">문자발송내용</h3>
                                   </div>
                                   <div className="flex items-center gap-2">
                                     <EvernoteAddButton text={smsContent} orderText={historyInput} />
@@ -3689,7 +3689,7 @@ export default function App() {
                                           setTimeout(() => setCopiedSMS(false), 2000);
                                         } catch (e) { console.error('Copy failed:', e); }
                                       }}
-                                      className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-xs font-bold transition-all border border-zinc-700 min-w-[80px]"
+                                      className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-xs font-bold transition-colors border border-zinc-700 min-w-[80px]"
                                     >
                                       {copiedSMS ? (
                                         <span className="text-brand-accent flex items-center gap-1">
@@ -3718,7 +3718,7 @@ export default function App() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-1.5">
-                          <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest ml-1">계약가</label>
+                          <label className="text-xs font-bold text-zinc-400 ml-1">계약가</label>
                           <input
                             type="text"
                             value={contractPrice}
@@ -3728,7 +3728,7 @@ export default function App() {
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest ml-1">선금</label>
+                          <label className="text-xs font-bold text-zinc-400 ml-1">선금</label>
                           <input
                             type="text"
                             value={downPayment}
@@ -3742,7 +3742,7 @@ export default function App() {
                       <div className="grid grid-cols-3 gap-2">
                         {['K18', 'K14', 'K24'].map((p) => (
                           <div key={p} className="space-y-1.5">
-                            <label className={`text-[10px] font-bold uppercase tracking-widest ml-1 ${
+                            <label className={`text-xs font-bold ml-1 ${
                               p === 'K18' ? 'text-brand-primary' :
                               p === 'K14' ? 'text-rose-600' :
                               'text-brand-accent'
@@ -3769,7 +3769,7 @@ export default function App() {
                         <div className="space-y-4">
                           {claspWeights.map((weight, idx) => (
                             <div key={idx} className="space-y-1.5">
-                              <label className={`text-[10px] font-bold uppercase tracking-widest ml-1 ${isDark ? 'text-brand-accent' : 'text-brand-primary opacity-60'}`}>
+                              <label className={`text-xs font-bold ml-1 ${isDark ? 'text-brand-accent' : 'text-brand-primary opacity-60'}`}>
                                 {claspWeights.length > 1 ? `계약장식중량 ${idx + 1} (K18)` : '계약장식중량 (K18)'}
                               </label>
                               <input
@@ -3801,12 +3801,12 @@ export default function App() {
                           return (
                             <div key={idx} className="pb-4 border-b border-zinc-100 dark:border-zinc-800 last:border-0 last:pb-0">
                               <div className="flex items-center justify-between mb-1">
-                                <div className={`text-xs font-bold uppercase tracking-wider ${
+                                <div className={`text-xs font-bold ${
                                   res.purity === 'K18' ? 'text-brand-primary' : 
                                   res.purity === 'K14' ? 'text-brand-secondary dark:text-zinc-400' : 
                                   'text-brand-accent'
                                 }`}>{res.purity}</div>
-                                <div className="text-[10px] text-zinc-400 no-copy">시세: {formatNumber(cashP)}</div>
+                                <div className="text-xs text-zinc-400 no-copy">시세: {formatNumber(cashP)}</div>
                               </div>
                               <div>
                                 {res.contractDons.length > 1 ? `(${res.contractDons.join('+')})` : (res.contractDons[0] || '0')}
@@ -3887,19 +3887,19 @@ export default function App() {
                     </form>
 
                     <div className="space-y-2">
-                      <h3 className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest mb-4">거래처 목록 ([주문링크] 표시 여부)</h3>
+                      <h3 className="text-xs font-bold text-zinc-400 dark:text-zinc-500 mb-4">거래처 목록 ([주문링크] 표시 여부)</h3>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                         {[...new Set([...initialSpecialVendors, ...specialVendors, ...Object.keys(parsedData).map(v => v.replace('@', ''))])].sort().map(vendor => (
                           <label 
                             key={vendor} 
-                            className="flex items-center gap-3 p-3 rounded-2xl border border-brand-accent/20 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-brand-accent dark:hover:border-brand-accent cursor-pointer transition-all group shadow-sm hover:shadow-md"
+                            className="flex items-center gap-3 p-3 rounded-2xl border border-brand-accent/20 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-brand-accent dark:hover:border-brand-accent cursor-pointer transition-colors group shadow-sm hover:shadow-md"
                           >
                             <div className="relative flex items-center">
                               <input
                                 type="checkbox"
                                 checked={specialVendors.includes(vendor)}
                                 onChange={() => toggleVendor(vendor)}
-                                className="peer w-5 h-5 rounded-lg border-brand-accent/30 dark:border-zinc-700 text-brand-primary focus:ring-brand-primary transition-all cursor-pointer appearance-none border-2 checked:bg-brand-primary checked:border-brand-primary"
+                                className="peer w-5 h-5 rounded-lg border-brand-accent/30 dark:border-zinc-700 text-brand-primary focus:ring-brand-primary transition-colors cursor-pointer appearance-none border-2 checked:bg-brand-primary checked:border-brand-primary"
                               />
                               <Check className="absolute w-3.5 h-3.5 text-white opacity-0 peer-checked:opacity-100 left-0.5 pointer-events-none transition-opacity" />
                             </div>

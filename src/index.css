@@ -39,3 +39,10 @@
 .dark .editable:empty:before {
   color: #525252;
 }
+
+/* 한글은 단어 단위로 줄바꿈, 금액·중량은 고정폭 숫자로 */
+body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
