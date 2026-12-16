@@ -104,6 +104,7 @@ function getCharColors(rootNode: HTMLElement) {
 const SMS_NOTE_ID = 'f2a77f80-feb7-4b8d-50b4-0f2c4017f21a';
 const SMS_NOTE_LINK = `evernote://view-note/${SMS_NOTE_ID}`;
 const ORDER_NOTEBOOK_ID = 'f3f89716-7fef-4e4d-82cb-e2712c1c8447';
+const ORDER_SPACE_NOTEBOOK_ID = 'aed1417a-f180-49ba-8660-9e26dec7697b'; // #주문 진행 ✅ 스페이스의 노트북
 const EVERNOTE_SERVER = 'evernote';
 
 type ClaudeMcp = { callTool: (server: string, tool: string, input: Record<string, unknown>) => Promise<any> };
@@ -189,16 +190,21 @@ function EvernoteAddButton({ text, orderText }: { text: string; orderText: strin
     if (!serial) { setStatus({ kind: 'error', msg: '주문내용에서 주문시리얼(C261107-O01 형식)을 찾지 못했습니다. 이름을 직접 입력하세요.' }); return; }
     setStatus({ kind: 'busy', msg: `${serial} 주문노트를 찾는 중…` });
     try {
-      const res = payloadOf(await mcp.callTool(EVERNOTE_SERVER, 'search_notes', {
-        query: `nbGuid:"${ORDER_NOTEBOOK_ID}" "${serial}"`,
-        maxResults: 5,
-      }));
-      const title: string = res?.hits?.[0]?.title || '';
+      // 201_인환증 → #주문 진행 스페이스 순서로 찾는다
+      let title = '';
+      for (const nb of [ORDER_NOTEBOOK_ID, ORDER_SPACE_NOTEBOOK_ID]) {
+        const res = payloadOf(await mcp.callTool(EVERNOTE_SERVER, 'search_notes', {
+          query: `nbGuid:"${nb}" "${serial}"`,
+          maxResults: 5,
+        }));
+        title = (res?.results ?? res?.hits)?.[0]?.title || '';
+        if (title) break;
+      }
       const found = title ? nameFromTitle(title) : '';
       setName(found);
       setStatus(found
         ? { kind: 'idle', msg: `주문노트: ${title}` }
-        : { kind: 'error', msg: `${serial} 주문노트를 201_인환증에서 찾지 못했습니다. 이름을 직접 입력하세요.` });
+        : { kind: 'error', msg: `${serial} 주문노트를 201_인환증과 #주문 진행 스페이스에서 찾지 못했습니다. 이름을 직접 입력하세요.` });
     } catch (e: any) {
       setStatus({ kind: 'error', msg: `에버노트 검색 실패: ${e?.code || e?.message || e}. 이름을 직접 입력하세요.` });
     }
