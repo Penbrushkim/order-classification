@@ -774,7 +774,7 @@ export default function App() {
             </div>
             <div className="flex items-center gap-3">
               <span className={`text-xs font-bold px-3 py-1.5 rounded-full border transition-colors duration-300 ${isDark ? 'bg-brand-accent/20 text-brand-accent border-brand-accent/30' : 'bg-brand-accent/10 text-brand-primary border-brand-accent/20'}`}>
-                V5.1.0
+                V5.1.1
               </span>
               <button
                 onClick={toggleTheme}
