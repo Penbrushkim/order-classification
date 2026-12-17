@@ -1097,7 +1097,7 @@ export default function App() {
                           <div key={vendor} className={vIndex > 0 ? 'mt-6' : ''}>
                             <div className="flex items-center gap-2 mb-1 group">
                               <span className="font-bold" style={isDefaultColor(currentOrders[0].vendorColor) ? undefined : { color: currentOrders[0].vendorColor }}>{vendor}</span>
-                              {isSpecial && <span className="text-xs font-bold text-brand-accent bg-brand-accent/10 px-1.5 py-0.5 rounded">[주문링크]</span>}
+                              {isSpecial && <span className="text-xs font-bold text-brand-accent-ink bg-brand-accent/10 px-1.5 py-0.5 rounded">[주문링크]</span>}
                               {isSpecial && (
                                 <button 
                                   onClick={async (e) => {
@@ -1496,7 +1496,7 @@ export default function App() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white/40 dark:bg-zinc-800/20 p-4 rounded-2xl border border-white/50 dark:border-zinc-700/30">
                       <div className="grid grid-cols-2 gap-3">
                         <div className="space-y-1.5">
-                          <label className="text-xs font-bold text-zinc-400 ml-1">선금</label>
+                          <label className="text-xs font-bold text-ink-muted ml-1">선금</label>
                           <input
                             type="text"
                             value={downPayment}
@@ -1506,7 +1506,7 @@ export default function App() {
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-xs font-bold text-zinc-400 ml-1">할인(천원)</label>
+                          <label className="text-xs font-bold text-ink-muted ml-1">할인(천원)</label>
                           <input
                             type="text"
                             value={discount}
@@ -1642,7 +1642,7 @@ export default function App() {
                               <div key={idx} className="bg-white/60 dark:bg-zinc-800/40 p-5 rounded-3xl border border-zinc-100 dark:border-zinc-700/50 shadow-sm space-y-4">
                                 <div className="flex flex-wrap items-center justify-between gap-4">
                                   <div className="flex-1 min-w-[200px]">
-                                    <p className="text-xs text-zinc-400 font-bold mb-1 tracking-tight no-copy">{purityKey}</p>
+                                    <p className="text-xs text-ink-muted font-bold mb-1 tracking-tight no-copy">{purityKey}</p>
                                     <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-1 no-copy">{line}</p>
                                   </div>
                                   <div className="flex gap-3 no-copy">
@@ -1663,7 +1663,7 @@ export default function App() {
                                       </div>
                                     )}
                                     <div className="space-y-1">
-                                      <label className="text-xs font-bold text-zinc-400 pl-1">제품가(천원)</label>
+                                      <label className="text-xs font-bold text-ink-muted pl-1">제품가(천원)</label>
                                       <input
                                         type="text"
                                         value={currentItem.productPrice}
@@ -1697,7 +1697,7 @@ export default function App() {
                                         <div className="text-sm">
                                           <div>
                                             <span className="font-bold text-brand-primary dark:text-brand-accent">{idx + 1}- {isK24 ? `${purityKey} ${contractWeightNum || releaseWeightNum}돈 ${itemName}` : itemName}</span>{' '}
-                                            <span className="font-mono text-zinc-400">
+                                            <span className="font-mono text-ink-muted">
                                               {isHwansan ? (
                                                 <>[K18 장식환산]</>
                                               ) : isK24 && diffDon === 0 ? (
@@ -1707,7 +1707,7 @@ export default function App() {
                                               )}
                                             </span>
                                             {hasClasp && (
-                                              <span className="font-mono text-zinc-400 ml-1">
+                                              <span className="font-mono text-ink-muted ml-1">
                                                 / K18 장식 {claspContractWeightNum}-{claspReleaseWeightNum}={parseFloat(Math.abs(claspContractWeightNum - claspReleaseWeightNum).toFixed(3))}돈{claspContractWeightNum - claspReleaseWeightNum < 0 ? ' 추가' : ''}
                                               </span>
                                             )}
@@ -1734,14 +1734,14 @@ export default function App() {
                                             </span>
                                           ) : isHwansan ? (
                                             <>
-                                              <span className="text-zinc-400 font-mono">M{formatNumber(productPriceNum)}</span>
+                                              <span className="text-ink-muted font-mono">M{formatNumber(productPriceNum)}</span>
                                               <span className="ml-1 text-lg tracking-tight text-zinc-900 dark:text-zinc-100 no-copy">
                                                 (M<span className="text-brand-primary dark:text-white underline decoration-brand-accent/30 underline-offset-4">{formatNumber(productPriceNum)}</span>)
                                               </span>
                                             </>
                                           ) : (
                                             <div>
-                                              <span className="text-zinc-400 font-mono">M{formatNumber(productPriceNum)}{isAddition ? '+' : '-'}{formatNumber(absAdjustment)}= {finalPrice < 0 ? `M${formatNumber(Math.abs(finalPrice))} 남음 (보관)` : `M${formatNumber(finalPrice)}`}</span>
+                                              <span className="text-ink-muted font-mono">M{formatNumber(productPriceNum)}{isAddition ? '+' : '-'}{formatNumber(absAdjustment)}= {finalPrice < 0 ? `M${formatNumber(Math.abs(finalPrice))} 남음 (보관)` : `M${formatNumber(finalPrice)}`}</span>
                                               <span className="ml-1 text-base tracking-tight text-zinc-900 dark:text-zinc-100 no-copy">
                                                 ({finalPrice < 0 ? <>M<span className="text-brand-primary dark:text-white underline decoration-brand-accent/30 underline-offset-4">{formatNumber(Math.abs(finalPrice))}</span> 남음 (보관)</> : <>M<span className="text-brand-primary dark:text-white underline decoration-brand-accent/30 underline-offset-4">{formatNumber(finalPrice)}</span></>})
                                               </span>
@@ -2003,7 +2003,7 @@ export default function App() {
                                       </div>
                                     )}
                                     <div className="pt-2 flex justify-between items-end border-t border-brand-accent/40 no-copy">
-                                      <span className="text-brand-accent font-bold text-xs ">
+                                      <span className="text-brand-accent-ink font-bold text-xs ">
                                         최종 금액
                                       </span>
                                       <div className="text-right">
@@ -2031,7 +2031,7 @@ export default function App() {
                                 <div className="bg-white/40 dark:bg-zinc-800/20 p-6 rounded-2xl border border-white/50 dark:border-zinc-700/30 no-copy">
                                   <div className="flex items-center justify-between mb-4">
                                     <div className="flex items-center gap-2">
-                                      <Copy className="w-4 h-4 text-zinc-400" />
+                                      <Copy className="w-4 h-4 text-ink-muted" />
                                       <h3 className="text-sm font-bold text-zinc-500 ">복사 내용 미리보기</h3>
                                     </div>
                                     <button
@@ -2232,7 +2232,7 @@ export default function App() {
                               <div key={idx} className="bg-white/60 dark:bg-zinc-800/40 p-5 rounded-3xl border border-zinc-100 dark:border-zinc-700/50 shadow-sm space-y-4">
                                 <div className="flex flex-wrap items-center justify-between gap-4">
                                   <div className="flex-1 min-w-[200px]">
-                                    <p className="text-xs text-zinc-400 font-bold mb-1 tracking-tight no-copy">{purityKey}</p>
+                                    <p className="text-xs text-ink-muted font-bold mb-1 tracking-tight no-copy">{purityKey}</p>
                                     <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400 leading-snug line-clamp-1 no-copy">{line}</p>
                                   </div>
                                   <div className="flex gap-2 flex-wrap sm:flex-nowrap no-copy">
@@ -2253,7 +2253,7 @@ export default function App() {
                                       </div>
                                     )}
                                     <div className="space-y-1">
-                                      <label className="text-xs font-bold text-zinc-400 pl-1">제품가(천원)</label>
+                                      <label className="text-xs font-bold text-ink-muted pl-1">제품가(천원)</label>
                                       <input
                                         type="text"
                                         value={currentItem.productPrice}
@@ -2266,7 +2266,7 @@ export default function App() {
                                       />
                                     </div>
                                     <div className="space-y-1">
-                                      <label className="text-xs font-bold text-zinc-400 pl-1">선금</label>
+                                      <label className="text-xs font-bold text-ink-muted pl-1">선금</label>
                                       <input
                                         type="text"
                                         value={currentItem.downPayment}
@@ -2279,7 +2279,7 @@ export default function App() {
                                       />
                                     </div>
                                     <div className="space-y-1">
-                                      <label className="text-xs font-bold text-zinc-400 pl-1">할인(천원)</label>
+                                      <label className="text-xs font-bold text-ink-muted pl-1">할인(천원)</label>
                                       <input
                                         type="text"
                                         value={currentItem.discount}
@@ -2312,7 +2312,7 @@ export default function App() {
                                         <div className="text-sm">
                                           <div>
                                             <span className="font-bold text-brand-primary dark:text-brand-accent">{idx + 1}- {isK24 ? `${purityKey} ${contractWeightNum || releaseWeightNum}돈 ${itemName}` : itemName}</span>{' '}
-                                            <span className="font-mono text-zinc-400">
+                                            <span className="font-mono text-ink-muted">
                                               {isHwansan ? (
                                                 <>[K18 장식환산]</>
                                               ) : isK24 && diffDon === 0 ? (
@@ -2322,7 +2322,7 @@ export default function App() {
                                               )}
                                             </span>
                                             {hasClasp && (
-                                              <span className="font-mono text-zinc-400 ml-1">
+                                              <span className="font-mono text-ink-muted ml-1">
                                                 / K18 장식 {claspContractWeightNum}-{claspReleaseWeightNum}={parseFloat(Math.abs(claspContractWeightNum - claspReleaseWeightNum).toFixed(3))}돈{claspContractWeightNum - claspReleaseWeightNum < 0 ? ' 추가' : ''}
                                               </span>
                                             )}
@@ -2347,7 +2347,7 @@ export default function App() {
                                           isAtChul ? (
                                             <div className="space-y-0.5">
                                               <div>
-                                                <span className="text-zinc-400 font-mono">
+                                                <span className="text-ink-muted font-mono">
                                                   M{formatNumber(productPriceNum)}
                                                   {itemDownPaymentNum > 0 ? ` - ${formatNumber(itemDownPaymentNum)}(선금)` : ''}
                                                   {itemDiscountNum > 0 ? ` - ${formatNumber(itemDiscountNum)}(할인)` : ''}
@@ -2360,7 +2360,7 @@ export default function App() {
                                             </div>
                                           ) : isHwansan ? (
                                             <>
-                                              <span className="text-zinc-400 font-mono">
+                                              <span className="text-ink-muted font-mono">
                                                 M{formatNumber(productPriceNum)}
                                                 {itemDownPaymentNum > 0 ? ` - ${formatNumber(itemDownPaymentNum)}(선금)` : ''}
                                                 {itemDiscountNum > 0 ? ` - ${formatNumber(itemDiscountNum)}(할인)` : ''}
@@ -2373,7 +2373,7 @@ export default function App() {
                                           ) : (
                                             <div className="space-y-0.5">
                                               <div>
-                                                <span className="text-zinc-400 font-mono">
+                                                <span className="text-ink-muted font-mono">
                                                   M{formatNumber(productPriceNum)}{isAddition ? '+' : '-'}${formatNumber(absAdjustment)}=M{formatNumber(adjustedProductPrice)}
                                                   {itemDownPaymentNum > 0 ? ` - ${formatNumber(itemDownPaymentNum)}(선금)` : ''}
                                                   {itemDiscountNum > 0 ? ` - ${formatNumber(itemDiscountNum)}(할인)` : ''}
@@ -2625,7 +2625,7 @@ export default function App() {
                                     </div>
                                   )}
                                   <div className="pt-2 flex justify-between items-end border-t border-brand-accent/40 no-copy">
-                                    <span className="text-brand-accent font-bold text-xs ">최종 금액</span>
+                                    <span className="text-brand-accent-ink font-bold text-xs ">최종 금액</span>
                                     <div className="text-right">
                                       <p className="text-2xl font-bold tracking-tight">
                                         {grandTotal < 0 ? (
@@ -2644,7 +2644,7 @@ export default function App() {
                               <div className="bg-white/40 dark:bg-zinc-800/20 p-6 rounded-2xl border border-white/50 dark:border-zinc-700/30 no-copy">
                                 <div className="flex items-center justify-between mb-4">
                                   <div className="flex items-center gap-2">
-                                    <Copy className="w-4 h-4 text-zinc-400" />
+                                    <Copy className="w-4 h-4 text-ink-muted" />
                                     <h3 className="text-sm font-bold text-zinc-500 ">복사 내용 미리보기</h3>
                                   </div>
                                   <button
@@ -2722,7 +2722,7 @@ export default function App() {
                       {/* 선금, 할인 입력란: 넓은 화면에서 1열 차지 */}
                       <div className="@4xl:col-span-1 grid grid-cols-2 gap-2 bg-white/70 dark:bg-zinc-900/60 p-3 rounded-2xl border border-zinc-200/60 dark:border-zinc-800/80">
                         <div className="space-y-1.5">
-                          <label className="text-xs font-bold text-zinc-400 ml-1">선금</label>
+                          <label className="text-xs font-bold text-ink-muted ml-1">선금</label>
                           <input
                             type="text"
                             value={downPayment}
@@ -2732,7 +2732,7 @@ export default function App() {
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-xs font-bold text-zinc-400 ml-1">할인(천원)</label>
+                          <label className="text-xs font-bold text-ink-muted ml-1">할인(천원)</label>
                           <input
                             type="text"
                             value={discount}
@@ -2758,7 +2758,7 @@ export default function App() {
                               {/* 카드가 좁으면 정상가/현금가를 위아래로 */}
                               <div className="grid grid-cols-1 @[13rem]:grid-cols-2 gap-1.5">
                                 <div>
-                                  <span className="text-xs font-bold text-zinc-400 pl-0.5 block mb-0.5">정상가</span>
+                                  <span className="text-xs font-bold text-ink-muted pl-0.5 block mb-0.5">정상가</span>
                                   <input
                                     type="text"
                                     value={currentPrices.normal}
@@ -2966,7 +2966,7 @@ export default function App() {
                                   <div className="flex items-center gap-2">
                                     {!isAtChul && !hasTextRelease && (
                                       <div className="space-y-1">
-                                        <label className="text-xs font-bold text-zinc-400 pl-1">출고중량</label>
+                                        <label className="text-xs font-bold text-ink-muted pl-1">출고중량</label>
                                         <input
                                           type="text"
                                           value={releaseWeight}
@@ -3032,7 +3032,7 @@ export default function App() {
                                       />
                                     </div>
                                     <div className="space-y-1">
-                                      <label className="text-xs font-bold text-zinc-400 pl-1">선금</label>
+                                      <label className="text-xs font-bold text-ink-muted pl-1">선금</label>
                                       <input
                                         type="text"
                                         value={currentItem.downPayment}
@@ -3045,7 +3045,7 @@ export default function App() {
                                       />
                                     </div>
                                     <div className="space-y-1">
-                                      <label className="text-xs font-bold text-zinc-400 pl-1">할인(천원)</label>
+                                      <label className="text-xs font-bold text-ink-muted pl-1">할인(천원)</label>
                                       <input
                                         type="text"
                                         value={currentItem.discount}
@@ -3083,7 +3083,7 @@ export default function App() {
                                               <>{contractWeightNum}돈 (중량 변동없음)</>
                                             )}
                                             {hasClasp && (
-                                              <span className="text-zinc-400 ml-1">
+                                              <span className="text-ink-muted ml-1">
                                                 / K18 장식 {claspContractWeightNum} - {claspReleaseWeightNum} = {parseFloat(Math.abs(claspContractWeightNum - claspReleaseWeightNum).toFixed(3))}돈{claspContractWeightNum - claspReleaseWeightNum < 0 ? ' 추가' : (claspContractWeightNum - claspReleaseWeightNum > 0 ? ' 차감' : '')}
                                               </span>
                                             )}
@@ -3143,7 +3143,7 @@ export default function App() {
                                             )}
                                           </span>
                                         ) : (
-                                          <span className="text-zinc-400 text-xs">
+                                          <span className="text-ink-muted text-xs">
                                             정상 제품가 미입력 {!isAtChul && totalAdjustmentNormal !== 0 ? `(시세 정산: ${formatNumber(absAdjustmentNormal)} ${isAdditionNormal ? '추가' : '차감'})` : ''}
                                           </span>
                                         )}
@@ -3158,7 +3158,7 @@ export default function App() {
                                             <span className="text-brand-primary dark:text-white">C{formatNumber(finalPriceNormal)}</span>
                                           )
                                         ) : (
-                                          <span className="text-zinc-400 font-mono text-xs">-</span>
+                                          <span className="text-ink-muted font-mono text-xs">-</span>
                                         )}
                                       </div>
                                     </div>
@@ -3195,7 +3195,7 @@ export default function App() {
                                             )}
                                           </span>
                                         ) : (
-                                          <span className="text-zinc-400 text-xs">
+                                          <span className="text-ink-muted text-xs">
                                             현금 제품가 미입력 {!isAtChul && totalAdjustmentCash !== 0 ? `(시세 정산: ${formatNumber(absAdjustmentCash)} ${isAdditionCash ? '추가' : '차감'})` : ''}
                                           </span>
                                         )}
@@ -3210,7 +3210,7 @@ export default function App() {
                                             <span className="text-emerald-700 dark:text-emerald-400">M{formatNumber(finalPriceCash)}</span>
                                           )
                                         ) : (
-                                          <span className="text-zinc-400 font-mono text-xs">-</span>
+                                          <span className="text-ink-muted font-mono text-xs">-</span>
                                         )}
                                       </div>
                                     </div>
@@ -3609,7 +3609,7 @@ export default function App() {
                                     </div>
                                   )}
                                   <div className="pt-2 flex justify-between items-end border-t border-brand-accent/40 no-copy">
-                                    <span className="text-brand-accent font-bold text-xs ">정상가 최종 금액</span>
+                                    <span className="text-brand-accent-ink font-bold text-xs ">정상가 최종 금액</span>
                                     <div className="text-right">
                                       <p className="text-2xl font-bold tracking-tight">
                                         {grandTotalNormal < 0 ? (
@@ -3643,7 +3643,7 @@ export default function App() {
                               <div className="bg-white/40 dark:bg-zinc-800/20 p-6 rounded-2xl border border-white/50 dark:border-zinc-700/30 no-copy">
                                 <div className="flex items-center justify-between mb-4">
                                   <div className="flex items-center gap-2">
-                                    <Copy className="w-4 h-4 text-zinc-400" />
+                                    <Copy className="w-4 h-4 text-ink-muted" />
                                     <h3 className="text-sm font-bold text-zinc-500 ">복사 내용 미리보기</h3>
                                   </div>
                                   <button
@@ -3718,7 +3718,7 @@ export default function App() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-1.5">
-                          <label className="text-xs font-bold text-zinc-400 ml-1">계약가</label>
+                          <label className="text-xs font-bold text-ink-muted ml-1">계약가</label>
                           <input
                             type="text"
                             value={contractPrice}
@@ -3728,7 +3728,7 @@ export default function App() {
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-xs font-bold text-zinc-400 ml-1">선금</label>
+                          <label className="text-xs font-bold text-ink-muted ml-1">선금</label>
                           <input
                             type="text"
                             value={downPayment}
@@ -3806,7 +3806,7 @@ export default function App() {
                                   res.purity === 'K14' ? 'text-brand-secondary dark:text-zinc-400' : 
                                   'text-brand-accent'
                                 }`}>{res.purity}</div>
-                                <div className="text-xs text-zinc-400 no-copy">시세: {formatNumber(cashP)}</div>
+                                <div className="text-xs text-ink-muted no-copy">시세: {formatNumber(cashP)}</div>
                               </div>
                               <div>
                                 {res.contractDons.length > 1 ? `(${res.contractDons.join('+')})` : (res.contractDons[0] || '0')}
@@ -3887,7 +3887,7 @@ export default function App() {
                     </form>
 
                     <div className="space-y-2">
-                      <h3 className="text-xs font-bold text-zinc-400 dark:text-zinc-500 mb-4">거래처 목록 ([주문링크] 표시 여부)</h3>
+                      <h3 className="text-xs font-bold text-ink-muted mb-4">거래처 목록 ([주문링크] 표시 여부)</h3>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                         {[...new Set([...initialSpecialVendors, ...specialVendors, ...Object.keys(parsedData).map(v => v.replace('@', ''))])].sort().map(vendor => (
                           <label 
@@ -3921,7 +3921,7 @@ export default function App() {
 
 function EmptyState() {
   return (
-    <div className="h-full flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 text-sm gap-3">
+    <div className="h-full flex flex-col items-center justify-center text-ink-muted text-sm gap-3">
       <div className="w-14 h-14 rounded-2xl bg-zinc-100 dark:bg-zinc-800/50 flex items-center justify-center shadow-inner">
         <ArrowRightLeft className="w-6 h-6 text-zinc-300 dark:text-zinc-600" />
       </div>

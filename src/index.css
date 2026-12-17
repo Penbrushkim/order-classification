@@ -7,6 +7,16 @@
   --color-brand-accent: #D4AF37;
   --color-brand-bg: #F9F9F9;
   --color-brand-input: #F0E7D6;
+  /* 금색을 글자로 쓸 때: 흰 바탕 대비 4.5:1 이상 */
+  --color-brand-accent-ink: #7A5C0E;
+
+  /* 의미 토큰 (docs/design-system.md) */
+  --color-ink: #18181B;
+  --color-ink-2: #52525B;
+  --color-ink-muted: #71717A;
+  --color-surface: #FFFFFF;
+  --color-surface-sunken: #FAFAFA;
+  --color-line: rgb(24 24 27 / 0.1);
 }
 
 /* 모던 테마: 높은 대비의 슬레이트 + 블루 */
@@ -16,7 +26,19 @@
   --color-brand-accent: #3B82F6;
   --color-brand-bg: #EEF2F7;
   --color-brand-input: #FFFFFF;
+  --color-brand-accent-ink: #1D4ED8;
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+}
+
+/* 다크 모드: 같은 요소에 .dark 와 data-theme 이 함께 붙는다 */
+.dark[data-theme] {
+  --color-brand-accent-ink: var(--color-brand-accent);
+  --color-ink: #F4F4F5;
+  --color-ink-2: #D4D4D8;
+  --color-ink-muted: #A1A1AA;
+  --color-surface: #18181B;
+  --color-surface-sunken: #27272A;
+  --color-line: rgb(255 255 255 / 0.1);
 }
 
 [data-theme="modern"] .editable {
